@@ -8,6 +8,47 @@
   const soundButton = document.getElementById("sound-toggle");
   const musicStart = document.getElementById("music-start");
   const chapterNav = document.querySelector(".chapter-nav");
+
+  const chapterIndexToggle=document.getElementById("chapter-index-toggle");
+  const chapterIndex=document.getElementById("chapter-index");
+  const chapterTitles=["ВСТУПЛЕНИЕ","ДЛЯ ТЕБЯ","СЛУЧАЙНОСТЬ","МАЛЕНЬКИЕ ДЕТАЛИ","ПАУЗА","12 ЯНВАРЯ","НАША ПЕРЕПИСКА","62 950","PSYCHODREAMS","ТВОЙ ВАЙБ","РАССТОЯНИЕ","ПРОДОЛЖЕНИЕ"];
+  chapterTitles.forEach((title,index)=>{
+    const item=document.createElement("button");
+    item.type="button";
+    item.innerHTML='<span>'+String(index+1).padStart(2,"0")+'</span><b></b>';
+    item.querySelector("b").textContent=title;
+    item.addEventListener("click",()=>{
+      closeChapterIndex();
+      showScreen(index);
+    });
+    chapterIndex.appendChild(item);
+  });
+  function closeChapterIndex(){
+    chapterIndex.hidden=true;
+    chapterIndexToggle.setAttribute("aria-expanded","false");
+  }
+  function syncChapterIndex(){
+    [...chapterIndex.children].forEach((item,index)=>{
+      if(index===current)item.setAttribute("aria-current","step");
+      else item.removeAttribute("aria-current");
+    });
+  }
+  chapterIndexToggle.addEventListener("click",()=>{
+    const opening=chapterIndex.hidden;
+    chapterIndex.hidden=!opening;
+    chapterIndexToggle.setAttribute("aria-expanded",String(opening));
+    if(opening)syncChapterIndex();
+  });
+  document.addEventListener("click",event=>{
+    if(!event.target.closest(".chapter-nav"))closeChapterIndex();
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&!chapterIndex.hidden){
+      closeChapterIndex();
+      chapterIndexToggle.focus();
+    }
+  });
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const labels = ["ВСТУПЛЕНИЕ","ДЛЯ ТЕБЯ","СЛУЧАЙНОСТЬ","МАЛЕНЬКИЕ ДЕТАЛИ","ПАУЗА","12 ЯНВАРЯ","НАША ПЕРЕПИСКА","62 950","PSYCHODREAMS","ТВОЙ ВАЙБ","РАССТОЯНИЕ","ПРОДОЛЖЕНИЕ"];
   let current=0,transitionBusy=false,counterPlayed=false,audio=null,master=null,musicOn=false,musicTimer=null,chordStep=0;
@@ -18,6 +59,7 @@
     progress.style.width=value+"%";
     progress.setAttribute("aria-valuenow",String(value));
     label.textContent=labels[current];
+    if(typeof syncChapterIndex==="function")syncChapterIndex();
     prev.disabled=current===0;
     next.disabled=current===screens.length-1;
     document.body.dataset.chapter=String(current);
