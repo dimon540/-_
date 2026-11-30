@@ -345,6 +345,23 @@
     window.setTimeout(()=>finalLetter.classList.add("is-open"),900);
   });
 
+
+  // Two expandable keepsakes deepen the January 12 chapter without inventing dialogue.
+  const momentButtons=[...document.querySelectorAll(".moment-open")];
+  momentButtons.forEach(button=>{
+    const note=document.getElementById(button.getAttribute("aria-controls"));
+    button.addEventListener("click",()=>{
+      const opening=note.hidden;
+      note.hidden=!opening;
+      button.setAttribute("aria-expanded",String(opening));
+      button.innerHTML=opening?'Свернуть воспоминание <span>−</span>':'Остаться в этом моменте <span>＋</span>';
+      if(opening&&!reducedMotion.matches)note.animate(
+        [{opacity:0,transform:"translateY(9px)"},{opacity:1,transform:"translateY(0)"}],
+        {duration:420,easing:"cubic-bezier(.2,.8,.2,1)"}
+      );
+    });
+  });
+
   // Four tiny sparks are hidden across the story; finding all four unlocks a private postscript.
   const fragments=[...document.querySelectorAll("[data-fragment]")];
   const secretPostscript=document.getElementById("secret-postscript");
@@ -403,6 +420,12 @@
       button.setAttribute("aria-label",button.dataset.fragment==="1"?"Найти первую искру":button.dataset.fragment==="2"?"Найти вторую искру":button.dataset.fragment==="3"?"Найти третью искру":"Найти четвёртую искру");
     });
     secretPostscript.hidden=true;
+    momentButtons.forEach(button=>{
+      const note=document.getElementById(button.getAttribute("aria-controls"));
+      note.hidden=true;
+      button.setAttribute("aria-expanded","false");
+      button.innerHTML='Остаться в этом моменте <span>＋</span>';
+    });
 
     envelopes.forEach(button=>{
       button.classList.remove("is-open");
