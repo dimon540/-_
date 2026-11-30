@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
-  <link rel="stylesheet" href="style.css?v=20261130-mobile-first-v6">
+  <link rel="stylesheet" href="style.css?v=20261130-mobile-first-v7">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -226,14 +226,16 @@
         <p class="eyebrow">ПОСЛЕДНЯЯ ГЛАВА — ПОКА ЧТО</p>
         <div class="final-symbol">✦</div>
         <h2>Ева,<br><em>спасибо, что ты есть.</em></h2>
-        <div class="final-letter">
+        <p class="final-prompt" id="final-prompt">Здесь осталось самое личное. Открой последнее письмо.</p>
+        <button class="final-open-button" id="final-open" type="button" aria-expanded="false" aria-controls="final-letter">✉ Открыть письмо</button>
+        <div class="final-letter" id="final-letter" aria-hidden="true">
           <p>Я не знаю, насколько хорошо у меня получилось передать всё это через сайт. Наверное, никакого количества экранов не хватит, чтобы уместить то, насколько ты мне дорога.</p>
           <p>Мне очень повезло однажды случайно с тобой познакомиться. Я ценю твой смех, твою улыбку, твои шутки, наши разговоры и даже самые обычные моменты. Просто тебя — целиком.</p>
           <p>Спасибо, что 12 января ты всё-таки сделала этот шаг. Я рад, что мы снова рядом, пусть даже сейчас между нами столько километров.</p>
           <p class="letter-last">Это не история о том, что уже закончилось. Это история, у которой есть продолжение. ❤️</p>
           <p class="signature">Твой друг</p>
         </div>
-        <button class="primary-button" id="restart-button" type="button">Пройти ещё раз <span>↻</span></button>
+        <button class="primary-button" id="restart-button" type="button" hidden>Пройти ещё раз <span>↻</span></button>
         <p class="final-small">Евочка · Евуська · Ева</p>
       </div>
     </section>
@@ -244,6 +246,6 @@
     <span id="chapter-label" aria-live="polite">ВСТУПЛЕНИЕ</span>
     <button id="next-button" type="button" aria-label="Следующая глава">→</button>
   </nav>
-  <script src="script.js?v=20261130-mobile-first-v6"></script>
+  <script src="script.js?v=20261130-mobile-first-v7"></script>
 </body>
 </html>
