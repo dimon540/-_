@@ -37,7 +37,11 @@
     current=target;
     if(target===0)resetStoryInteractions();
     if(target===11&&typeof finalOpen!=="undefined"){
-      finalOpen.disabled=false;
+      signalCard.classList.remove("is-sent");
+    signalButton.setAttribute("aria-pressed","false");
+    signalButton.innerHTML="Отправить сигнал <span>↗</span>";
+    signalMessage.textContent="Можно отправить один маленький сигнал через все эти километры.";
+    finalOpen.disabled=false;
       finalOpen.setAttribute("aria-expanded","false");
       finalOpen.textContent="✉ Открыть письмо";
       finalLetter.classList.remove("is-opening","is-open");
@@ -296,6 +300,19 @@
     finalLetter.classList.add("is-opening");
     restartButton.hidden=false;
     window.setTimeout(()=>finalLetter.classList.add("is-open"),900);
+  });
+
+  // A small, one-tap signal makes the distance chapter something to feel, not only read.
+  const signalCard=document.querySelector(".distance-signal");
+  const signalButton=document.getElementById("signal-button");
+  const signalMessage=document.getElementById("signal-message");
+  signalButton.addEventListener("click",()=>{
+    signalCard.classList.remove("is-sent");
+    void signalCard.offsetWidth;
+    signalCard.classList.add("is-sent");
+    signalButton.setAttribute("aria-pressed","true");
+    signalButton.innerHTML="Сигнал отправлен <span>✦</span>";
+    signalMessage.textContent="Доставлено. Неважно, сколько между вами километров — некоторые люди всё равно остаются рядом.";
   });
 
   // Mood cards produce a small tailored postcard, without collecting or storing a choice.
