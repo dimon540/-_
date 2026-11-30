@@ -9,7 +9,7 @@
   const musicStart = document.getElementById("music-start");
   const chapterNav = document.querySelector(".chapter-nav");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const labels = ["ВСТУПЛЕНИЕ","ДЛЯ ТЕБЯ","СЛУЧАЙНОСТЬ","ПАУЗА","12 ЯНВАРЯ","62 950","PSYCHODREAMS","РАССТОЯНИЕ","ПРОДОЛЖЕНИЕ"];
+  const labels = ["ВСТУПЛЕНИЕ","ДЛЯ ТЕБЯ","СЛУЧАЙНОСТЬ","МАЛЕНЬКИЕ ДЕТАЛИ","ПАУЗА","12 ЯНВАРЯ","НАША ПЕРЕПИСКА","62 950","PSYCHODREAMS","ТВОЙ ВАЙБ","РАССТОЯНИЕ","ПРОДОЛЖЕНИЕ"];
   let current=0,transitionBusy=false,counterPlayed=false,audio=null,master=null,musicOn=false,musicTimer=null,chordStep=0;
   const chords=[[130.81,164.81,196,261.63],[110,146.83,174.61,220],[98,130.81,164.81,196],[116.54,146.83,174.61,233.08]];
 
@@ -36,7 +36,7 @@
     incoming.setAttribute("aria-hidden","false");
     current=target;
     updateNavigation();
-    if(current===5)animateCounter();
+    if(current===7)animateCounter();
     window.scrollTo({top:0,behavior:reducedMotion.matches?"auto":"instant"});
     window.setTimeout(()=>{
       outgoing.classList.remove("is-leaving");
@@ -170,6 +170,64 @@
   if(musicStart)musicStart.addEventListener("click",()=>musicOn?stopMusic():startMusic());
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&musicOn)stopMusic();});
   window.addEventListener("pagehide",stopMusic);
+
+
+
+  // Openable memory envelopes: reveal one personal thought at a time.
+  const envelopes=[...document.querySelectorAll("[data-reveal]")];
+  const envelopeProgress=document.getElementById("envelope-progress");
+  envelopes.forEach(button=>{
+    button.setAttribute("aria-expanded","false");
+    button.addEventListener("click",()=>{
+      const opened=button.classList.toggle("is-open");
+      button.setAttribute("aria-expanded",String(opened));
+      const count=envelopes.filter(item=>item.classList.contains("is-open")).length;
+      envelopeProgress.textContent="Открыто "+count+" из "+envelopes.length+" конвертов";
+    });
+  });
+
+  // A tiny staged chat: each next bubble becomes available after the previous one.
+  const chatBubbles=[...document.querySelectorAll("[data-chat-step]")];
+  const chatInstruction=document.getElementById("chat-instruction");
+  let chatStep=1;
+  chatBubbles.forEach(button=>{
+    const step=Number(button.dataset.chatStep);
+    button.disabled=step!==1;
+    if(step===1)button.classList.add("is-ready");
+    button.addEventListener("click",()=>{
+      if(step!==chatStep)return;
+      button.classList.remove("is-ready");
+      button.classList.add("is-seen");
+      button.disabled=true;
+      chatStep++;
+      const nextBubble=chatBubbles.find(item=>Number(item.dataset.chatStep)===chatStep);
+      if(nextBubble){
+        nextBubble.disabled=false;
+        nextBubble.classList.add("is-ready");
+        chatInstruction.textContent="Сообщение "+(chatStep)+" из "+chatBubbles.length+" — продолжай.";
+      }else{
+        chatInstruction.textContent="И так незаметно обычный разговор становится ещё одним воспоминанием. ♡";
+      }
+    });
+  });
+
+  // Mood cards produce a small tailored postcard, without collecting or storing a choice.
+  const moodCopy={
+    dreamy:"Сегодня можно никуда не торопиться. Пусть день будет похож на любимую дораму: немного красивых кадров, немного музыки и побольше спокойствия. ☾",
+    chaotic:"Пусть сегодня будет побольше поводов смеяться, внезапных планов и того самого хаоса, который потом вспоминается с улыбкой. ✷",
+    soft:"Пусть рядом окажутся тёплые слова, любимые песни и люди, с которыми можно быть собой. Ты заслуживаешь именно такого дня. ♡"
+  };
+  const moodResult=document.getElementById("mood-result");
+  document.querySelectorAll("[data-mood]").forEach(button=>{
+    button.setAttribute("aria-pressed","false");
+    button.addEventListener("click",()=>{
+      document.querySelectorAll("[data-mood]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+      moodResult.innerHTML='<span class="mood-result-icon">✦</span><p></p>';
+      moodResult.querySelector("p").textContent=moodCopy[button.dataset.mood];
+      moodResult.classList.remove("is-revealed");
+      requestAnimationFrame(()=>moodResult.classList.add("is-revealed"));
+    });
+  });
 
   screens.forEach((screen,index)=>screen.setAttribute("aria-hidden",String(index!==0)));
   updateNavigation();
