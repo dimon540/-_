@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b1d">
+  <meta name="description" content="Небольшая интерактивная история о дружбе, случайных встречах и продолжении.">
+  <title>Евочка — история, которая продолжается</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true" id="stars"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="В начало">E<span>✦</span></a>
+    <div class="top-progress"><span id="progress-bar"></span></div>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Включить атмосферный звук">♫ <span>звук</span></button>
+  </header>
+
+  <main>
+    <section class="screen active hero" data-screen="0">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-content">
+        <p class="eyebrow reveal">НЕБОЛЬШАЯ ИСТОРИЯ ДЛЯ ОДНОГО ОСОБЕННОГО ЧЕЛОВЕКА</p>
+        <div class="moon-mark reveal"><span>✦</span><i></i></div>
+        <h1 class="reveal">Евочка,<br><em>это для тебя.</em></h1>
+        <p class="hero-copy reveal">Не поздравление и не большая речь.<br>Просто маленькое путешествие по нашей истории.</p>
+        <button class="primary-button reveal" data-next>Начать историю <span>↗</span></button>
+        <p class="tiny-note reveal">лучше смотреть со звуком, но это необязательно</p>
+      </div>
+      <div class="hero-bottom"><span>01 / НАЧАЛО</span><span>ЛИСТАЙ В СВОЁМ ТЕМПЕ</span></div>
+    </section>
+
+    <section class="screen chapter" data-screen="1">
+      <div class="chapter-number">ГЛАВА 01 <span>·</span> СЛУЧАЙНОСТЬ</div>
+      <div class="split-layout">
+        <div class="story-copy">
+          <p class="eyebrow">КОГДА ВСЁ ТОЛЬКО НАЧИНАЛОСЬ</p>
+          <h2>Одна общага.<br><em>Два незнакомца.</em></h2>
+          <p>Мы познакомились совершенно случайно. Ты приехала в общежитие, в котором я уже жил. Два человека, у каждого своя история и свой путь — и вдруг они пересеклись в одном месте.</p>
+          <p>Тогда никто из нас не мог знать, насколько важным станет это знакомство.</p>
+          <div class="memory-stamp"><span>✦</span><div><b>Маленькая случайность</b><small>которая оказалась совсем не маленькой</small></div></div>
+          <button class="text-button" data-next>Посмотреть, что было дальше <span>→</span></button>
+        </div>
+        <div class="art-card dorm-art">
+          <div class="window-frame"><div class="window-sky"></div><div class="window-city"></div><div class="window-glow"></div></div>
+          <div class="art-caption"><span>МЕСТО, ГДЕ ПЕРЕСЕКЛИСЬ ДОРОГИ</span><b>Случайное начало</b></div>
+          <span class="floating-star star-a">✦</span><span class="floating-star star-b">✧</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen chapter quiet-chapter" data-screen="2">
+      <div class="chapter-number">ГЛАВА 02 <span>·</span> ПАУЗА</div>
+      <div class="quiet-scene">
+        <div class="rain-lines" aria-hidden="true"></div>
+        <p class="eyebrow">БЫВАЮТ НЕПРОСТЫЕ ГЛАВЫ</p>
+        <h2>Четыре месяца<br><em>тишины.</em></h2>
+        <p class="quiet-text">После большой ссоры мы какое-то время не общались. Четыре месяца — целая глава, которую не хочется переписывать или украшать.</p>
+        <p class="quiet-text">Она просто была. Но она не стала концом нашей истории.</p>
+        <div class="quiet-footnote">НЕ ВСЁ ВАЖНОЕ ЗАКАНЧИВАЕТСЯ НА ПАУЗЕ</div>
+      </div>
+      <button class="primary-button centered" data-next>Дальше <span>↗</span></button>
+    </section>
+
+    <section class="screen chapter reunion-chapter" data-screen="3">
+      <div class="chapter-number">ГЛАВА 03 <span>·</span> 12 ЯНВАРЯ</div>
+      <div class="reunion-intro">
+        <p class="eyebrow">СООБЩЕНИЕ, КОТОРОЕ ИЗМЕНИЛО ХОД ИСТОРИИ</p>
+        <h2>Ты написала<br><em>первой.</em></h2>
+        <p>12 января ты сама вышла на связь и устроила нашу встречу. Даже немного хитростью — через другого человека.</p>
+      </div>
+      <div class="reunion-timeline">
+        <article class="moment-card">
+          <span class="moment-index">01</span><div class="moment-icon">⌂</div>
+          <div><small>СНАЧАЛА</small><h3>Лестничная площадка</h3><p>Мы встретились после четырёх месяцев. И там было объятие — без длинных объяснений, просто встреча, которой наконец случилось быть.</p></div>
+        </article>
+        <div class="timeline-line"></div>
+        <article class="moment-card">
+          <span class="moment-index">02</span><div class="moment-icon">♡</div>
+          <div><small>ПОТОМ</small><h3>У меня в комнате</h3><p>Мы сидели на полу. Ты переживала, что зря пришла, что навязываешься. А я обнимал тебя, успокаивал и говорил, что ничего не зря.</p></div>
+        </article>
+      </div>
+      <p class="reunion-after">И я правда рад, что ты тогда пришла, Евуська.</p>
+      <button class="text-button" data-next>Продолжить нашу историю <span>→</span></button>
+    </section>
+
+    <section class="screen chapter archive-chapter" data-screen="4">
+      <div class="chapter-number">ГЛАВА 04 <span>·</span> МАЛЕНЬКАЯ ВСЕЛЕННАЯ</div>
+      <div class="archive-heading">
+        <p class="eyebrow">ЦИФРА, ЗА КОТОРОЙ ГОРАЗДО БОЛЬШЕ</p>
+        <div class="counter" data-count="62950">0</div>
+        <h2>сообщений в Telegram</h2>
+        <p>И это только сообщения. За ними — разговоры, шутки, обычные дни, поддержка, кружочки, голосовые и тысячи маленьких моментов. Мы не будем показывать чужую личную переписку. Эта цифра просто напоминает, сколько всего уже было.</p>
+      </div>
+      <div class="chat-universe" aria-label="Декоративные фрагменты переписки">
+        <span class="chat-chip chip-one">ахахах</span><span class="chat-chip chip-two">ну ты даёшь</span><span class="chat-chip chip-three">✨</span><span class="chat-chip chip-four">погоди</span><span class="chat-chip chip-five">Евуська</span><span class="chat-chip chip-six">))))</span>
+        <div class="chat-core">62 950<br><small>и это ещё не всё</small></div>
+      </div>
+      <button class="primary-button centered" data-next>К следующей главе <span>↗</span></button>
+    </section>
+
+    <section class="screen chapter dream-chapter" data-screen="5">
+      <div class="chapter-number">СЕКРЕТНАЯ ГЛАВА <span>·</span> PSYCHODREAMS</div>
+      <div class="dream-world">
+        <div class="dream-moon"></div><div class="dream-dunes dune-one"></div><div class="dream-dunes dune-two"></div>
+        <div class="dream-copy">
+          <p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ В ТВОЙ МАЛЕНЬКИЙ СОН</p>
+          <h2>PSYCHO<em>DREAMS</em></h2>
+          <p>Немного песка, звёзд, странных совпадений и знакомой эстетики. Здесь можно не искать смысл во всём — иногда достаточно просто улыбнуться.</p>
+          <button class="secret-button" id="secret-button" type="button">Найти секрет <span>✦</span></button>
+          <p class="secret-message" id="secret-message" aria-live="polite">Некоторые места не нуждаются в объяснениях. Ботанический сад — одно из них. 🌿</p>
+        </div>
+        <span class="dream-star ds-one">✦</span><span class="dream-star ds-two">✧</span><span class="dream-star ds-three">✦</span>
+      </div>
+      <p class="inspired-note">Маленькая отсылка к Hypnos Sandy и твоему нику — без чужих игровых картинок, только наше собственное пространство.</p>
+      <button class="text-button" data-next>Вернуться из сна <span>→</span></button>
+    </section>
+
+    <section class="screen chapter distance-chapter" data-screen="6">
+      <div class="chapter-number">ГЛАВА 05 <span>·</span> 20 МАЯ</div>
+      <div class="distance-scene">
+        <div class="map-glow"></div>
+        <div class="place place-ua"><span class="place-dot"></span><b>Украина</b><small>здесь моя часть истории</small></div>
+        <div class="distance-arc"><span>тысячи километров</span></div>
+        <div class="place place-de"><span class="place-dot"></span><b>Германия</b><small>там теперь твоя жизнь</small></div>
+      </div>
+      <div class="distance-copy">
+        <p class="eyebrow">РАССТОЯНИЕ ИЗМЕНИЛОСЬ. СВЯЗЬ — НЕТ.</p>
+        <h2>Между нами<br><em>тысячи километров.</em></h2>
+        <p>20 мая ты уехала в Германию. Теперь нас разделяет расстояние, но мы всё равно остаёмся на связи. И мне хочется, чтобы ты знала: километры не делают тебя менее важной для меня.</p>
+      </div>
+      <button class="primary-button centered" data-next>Осталась последняя глава <span>↗</span></button>
+    </section>
+
+    <section class="screen chapter finale" data-screen="7">
+      <div class="final-stars" aria-hidden="true"></div>
+      <div class="final-content">
+        <p class="eyebrow">ПОСЛЕДНЯЯ ГЛАВА — ПОКА ЧТО</p>
+        <div class="final-symbol">✦</div>
+        <h2>Ева,<br><em>спасибо, что ты есть.</em></h2>
+        <div class="final-letter">
+          <p>Я не знаю, насколько хорошо у меня получилось передать всё это через сайт. Наверное, никакого количества экранов не хватит, чтобы уместить то, насколько ты мне дорога.</p>
+          <p>Мне очень повезло однажды случайно с тобой познакомиться. Я ценю твой смех, твою улыбку, твои шутки, наши разговоры и даже самые обычные моменты. Просто тебя — целиком.</p>
+          <p>Спасибо, что 12 января ты всё-таки сделала этот шаг. Я рад, что мы снова рядом, пусть даже сейчас между нами столько километров.</p>
+          <p class="letter-last">Это не история о том, что уже закончилось. Это история, у которой есть продолжение. ❤️</p>
+          <p class="signature">Твой друг</p>
+        </div>
+        <button class="primary-button" id="restart-button" type="button">Пройти ещё раз <span>↻</span></button>
+        <p class="final-small">Евочка · Евуська · Ева</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="chapter-nav" aria-label="Навигация по истории">
+    <button id="prev-button" type="button" aria-label="Предыдущая глава" disabled>←</button>
+    <span id="chapter-label">НАЧАЛО</span>
+    <button id="next-button" type="button" aria-label="Следующая глава">→</button>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>
