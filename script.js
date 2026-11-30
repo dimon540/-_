@@ -35,6 +35,15 @@
     incoming.classList.add("active","is-entering");
     incoming.setAttribute("aria-hidden","false");
     current=target;
+    if(target===11&&typeof finalOpen!=="undefined"){
+      finalOpen.disabled=false;
+      finalOpen.setAttribute("aria-expanded","false");
+      finalOpen.textContent="✉ Открыть письмо";
+      finalLetter.classList.remove("is-opening","is-open");
+      finalLetter.setAttribute("aria-hidden","true");
+      finalPrompt.textContent="Здесь осталось самое личное. Открой последнее письмо.";
+      restartButton.hidden=true;
+    }
     updateNavigation();
     if(current===7)animateCounter();
     window.scrollTo({top:0,behavior:reducedMotion.matches?"auto":"smooth"});
