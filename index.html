@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
-  <link rel="stylesheet" href="style.css?v=20261130-mobile-first-v11">
+  <link rel="stylesheet" href="style.css?v=20261130-chapter-index-v12">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -252,9 +252,10 @@
 
   <nav class="chapter-nav" aria-label="Навигация по истории">
     <button id="prev-button" type="button" aria-label="Предыдущая глава" disabled>←</button>
-    <span id="chapter-label" aria-live="polite">ВСТУПЛЕНИЕ</span>
+    <button id="chapter-index-toggle" class="chapter-index-toggle" type="button" aria-expanded="false" aria-controls="chapter-index"><span id="chapter-label" aria-live="polite">ВСТУПЛЕНИЕ</span><i aria-hidden="true">⌄</i></button>
+    <div class="chapter-index" id="chapter-index" hidden aria-label="Оглавление истории"></div>
     <button id="next-button" type="button" aria-label="Следующая глава">→</button>
   </nav>
-  <script src="script.js?v=20261130-mobile-first-v11"></script>
+  <script src="script.js?v=20261130-chapter-index-v12"></script>
 </body>
 </html>
