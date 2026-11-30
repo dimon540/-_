@@ -47,6 +47,7 @@
       finalLetter.classList.remove("is-opening","is-open");
       finalLetter.setAttribute("aria-hidden","true");
       finalPrompt.textContent="Здесь осталось самое личное. Открой последнее письмо.";
+      if(foundFragments.size===4)finalPrompt.textContent="Ты нашла все четыре искры. В этой главе для тебя есть ещё кое-что.";
       restartButton.hidden=true;
     }
     updateNavigation();
@@ -316,7 +317,6 @@
       button.setAttribute("aria-pressed","true");
       if(foundFragments.size===4){
         secretPostscript.hidden=false;
-        secretPostscript.scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"nearest"});
       }
     });
   });
