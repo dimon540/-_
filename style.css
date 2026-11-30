@@ -709,3 +709,16 @@ body[data-chapter="0"] .sound-toggle{background:#fff9}
   .final-open-button,.final-open-button:before { transition:none; }
   .final-letter.is-opening,.final-letter.is-opening p { animation:none; }
 }
+
+
+/* Clear, consistent feedback for every selectable mood card. */
+.mood-options [data-mood] { position:relative; transition:transform .22s ease,box-shadow .22s ease,background .22s ease; }
+.mood-options [data-mood][aria-pressed="true"] { transform:translateY(-4px); box-shadow:0 0 0 2px var(--ink),5px 5px 0 var(--ink); }
+.mood-options [data-mood][aria-pressed="true"]:after { content:"✓ ВЫБРАНО"; position:absolute; left:50%; bottom:-17px; transform:translateX(-50%); font:7px var(--mono); letter-spacing:.1em; white-space:nowrap; color:var(--ink); }
+@media(max-width:600px) {
+  .mood-options [data-mood][aria-pressed="true"] { transform:translateY(-2px); }
+  .mood-options [data-mood][aria-pressed="true"]:after { bottom:-15px; font-size:6px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .mood-options [data-mood] { transition:none; }
+}
