@@ -12,10 +12,11 @@ function showScreen(index){
  const outgoing=screens[current],incoming=screens[target];
  transitionBusy=true;
  chapterNav.classList.add("is-transitioning");
- outgoing.classList.remove("active");
+ outgoing.classList.remove("active","is-entering");
  outgoing.classList.add("is-leaving");
  outgoing.setAttribute("aria-hidden","true");
- incoming.classList.add("active");
+ incoming.classList.remove("is-leaving");
+ incoming.classList.add("active","is-entering");
  incoming.setAttribute("aria-hidden","false");
  current=target;
  progress.style.width=(current/(screens.length-1)*100)+"%";
@@ -23,12 +24,13 @@ function showScreen(index){
  prev.disabled=current===0;next.disabled=current===screens.length-1;
  if(current===5)animateCounter();
  document.body.dataset.chapter=String(current);
- window.scrollTo({top:0,behavior:"auto"});
+ window.scrollTo({top:0,behavior:"instant"});
  window.setTimeout(()=>{
    outgoing.classList.remove("is-leaving");
+   incoming.classList.remove("is-entering");
    chapterNav.classList.remove("is-transitioning");
    transitionBusy=false;
- },900);
+ },1100);
 }
 document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>showScreen(current+1)));prev.addEventListener("click",()=>showScreen(current-1));next.addEventListener("click",()=>showScreen(current+1));document.getElementById("restart-button").addEventListener("click",()=>showScreen(0));document.querySelector(".wordmark").addEventListener("click",e=>{e.preventDefault();showScreen(0);});
 let counterPlayed=false;function animateCounter(){if(counterPlayed)return;counterPlayed=true;const el=document.querySelector(".counter"),start=performance.now(),duration=1700;function tick(now){const t=Math.min(1,(now-start)/duration);el.textContent=Math.floor(62950*(1-Math.pow(1-t,4))).toLocaleString("ru-RU").replace(/\u00a0/g," ");if(t<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);}
