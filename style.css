@@ -760,3 +760,38 @@ body[data-chapter="0"] .sound-toggle{background:#fff9}
   .signal-button { transition:none; }
   .distance-signal.is-sent .signal-orbit,.distance-signal.is-sent .signal-orbit:before,.distance-signal.is-sent .signal-orbit:after { animation:none; }
 }
+
+
+/* Four hidden sparks: a quiet collectible thread woven through the chapters. */
+.hidden-fragment,.fragment-find {
+  border:0; cursor:pointer; color:#fff7ce; background:transparent;
+  text-shadow:0 0 9px #f4b7df,0 0 22px #d98fdc;
+  transition:transform .25s ease,opacity .25s ease,filter .25s ease;
+}
+.hidden-fragment { position:absolute; z-index:5; font-size:27px; padding:12px; }
+.hidden-fragment:hover,.fragment-find:hover { transform:scale(1.25) rotate(14deg); filter:drop-shadow(0 0 9px #f8b8e4); }
+.hidden-fragment.is-found,.fragment-find.is-found { opacity:.28; transform:scale(.65); pointer-events:none; }
+.fragment-find { position:relative; display:inline-flex; align-items:center; gap:9px; padding:9px 12px; border:1px solid #ffffff50; border-radius:999px; font-size:19px; }
+.fragment-find span { font:8px var(--mono); letter-spacing:.1em; color:inherit; }
+.fragment-quiet { margin-top:18px; color:#f9d4e8; }
+.fragment-archive { position:absolute; right:8%; bottom:14%; font-size:25px; }
+.fragment-distance { position:absolute; right:11%; top:13%; z-index:3; font-size:24px; color:#a86fba; }
+.secret-postscript { width:min(510px,100%); margin:25px auto 20px; padding:23px 25px; color:#32253d; text-align:left; border:1px solid #d9b8d5; border-radius:4px 18px 4px 18px; background:linear-gradient(135deg,#fff9e9,#f8e4f1 55%,#e9e5ff); box-shadow:7px 7px 0 #281e35; animation:postscriptReveal .7s cubic-bezier(.2,.8,.2,1) both; }
+.secret-postscript[hidden] { display:none; }
+.postscript-kicker { font:8px var(--mono); letter-spacing:.14em; color:#926b91; }
+.secret-postscript h3 { margin:12px 0 8px; font:italic 25px var(--display); }
+.secret-postscript p { margin:0; font-size:13px; line-height:1.7; }
+.postscript-mark { display:block; margin-top:15px; text-align:right; color:#a76d9b; letter-spacing:.3em; }
+@keyframes postscriptReveal { from { opacity:0; transform:translateY(16px) scale(.97); } to { opacity:1; transform:none; } }
+@media(max-width:600px) {
+  .hidden-fragment { font-size:25px; padding:14px; }
+  .fragment-find { min-height:42px; }
+  .fragment-archive { right:4%; bottom:7%; }
+  .fragment-distance { right:5%; top:6%; }
+  .secret-postscript { padding:19px; margin:20px auto 17px; }
+  .secret-postscript h3 { font-size:22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hidden-fragment,.fragment-find { transition:none; }
+  .secret-postscript { animation:none; }
+}
