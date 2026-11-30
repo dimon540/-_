@@ -73,6 +73,8 @@
     outgoing.classList.remove("active","is-entering");
     outgoing.classList.add("is-leaving");
     outgoing.setAttribute("aria-hidden","true");
+    outgoing.inert=true;
+    incoming.inert=false;
     incoming.classList.remove("is-leaving");
     incoming.classList.add("active","is-entering");
     incoming.setAttribute("aria-hidden","false");
@@ -482,6 +484,9 @@
     restartButton.hidden=true;
   }
 
-  screens.forEach((screen,index)=>screen.setAttribute("aria-hidden",String(index!==0)));
+  screens.forEach((screen,index)=>{
+    screen.setAttribute("aria-hidden",String(index!==0));
+    screen.inert=index!==0;
+  });
   updateNavigation();
 })();
