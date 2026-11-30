@@ -38,6 +38,8 @@
     updateNavigation();
     if(current===7)animateCounter();
     window.scrollTo({top:0,behavior:reducedMotion.matches?"auto":"smooth"});
+    const focusTarget=incoming.querySelector("h1,h2");
+    if(focusTarget){focusTarget.setAttribute("tabindex","-1");focusTarget.focus({preventScroll:true});}
     window.setTimeout(()=>{
       outgoing.classList.remove("is-leaving");
       incoming.classList.remove("is-entering");
@@ -229,8 +231,45 @@
         chatInstruction.textContent="Сообщение "+(chatStep)+" из "+chatBubbles.length+" — продолжай.";
       }else{
         chatInstruction.textContent="И так незаметно обычный разговор становится ещё одним воспоминанием. ♡";
+        chatReplay.hidden=false;
       }
     });
+  });
+
+  // Mobile chapter navigation: horizontal swipes work outside interactive carousels and controls.
+  let touchStart=null;
+  document.addEventListener("touchstart",event=>{
+    if(event.touches.length!==1)return;
+    const target=event.target;
+    if(target.closest("button,a,input,textarea,select,[contenteditable=true],.memory-envelope-grid,.chat-playground,.mood-options,.constellation-game"))return;
+    touchStart={x:event.touches[0].clientX,y:event.touches[0].clientY};
+  },{passive:true});
+  document.addEventListener("touchend",event=>{
+    if(!touchStart||event.changedTouches.length!==1){touchStart=null;return;}
+    const dx=event.changedTouches[0].clientX-touchStart.x;
+    const dy=event.changedTouches[0].clientY-touchStart.y;
+    touchStart=null;
+    if(Math.abs(dx)>68&&Math.abs(dx)>Math.abs(dy)*1.35){
+      showScreen(current+(dx<0?1:-1));
+    }
+  },{passive:true});
+
+  // Let the chat interaction be replayed without leaving its chapter.
+  const chatReplay=document.createElement("button");
+  chatReplay.type="button";
+  chatReplay.className="chat-replay";
+  chatReplay.textContent="↻ Перечитать разговор";
+  chatReplay.hidden=true;
+  chatInstruction.insertAdjacentElement("afterend",chatReplay);
+  chatReplay.addEventListener("click",()=>{
+    chatStep=1;
+    chatBubbles.forEach((button,index)=>{
+      button.disabled=index!==0;
+      button.classList.toggle("is-ready",index===0);
+      button.classList.remove("is-seen");
+    });
+    chatInstruction.textContent="Начни с первого сообщения — дальше разговор оживёт.";
+    chatReplay.hidden=true;
   });
 
   // Mood cards produce a small tailored postcard, without collecting or storing a choice.
