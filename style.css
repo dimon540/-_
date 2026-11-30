@@ -795,3 +795,42 @@ body[data-chapter="0"] .sound-toggle{background:#fff9}
   .hidden-fragment,.fragment-find { transition:none; }
   .secret-postscript { animation:none; }
 }
+
+
+/* Chapter index: direct, touch-friendly navigation without leaving the story flow. */
+.chapter-nav { position:relative; }
+.chapter-index-toggle {
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  min-width:0; border:0; padding:9px 12px; background:transparent;
+  color:inherit; cursor:pointer; font:inherit; letter-spacing:inherit;
+}
+.chapter-index-toggle i { font-style:normal; font-size:15px; opacity:.6; transition:transform .2s ease; }
+.chapter-index-toggle[aria-expanded="true"] i { transform:rotate(180deg); }
+.chapter-index {
+  position:absolute; z-index:30; left:50%; bottom:calc(100% + 13px);
+  transform:translateX(-50%); width:min(340px,calc(100vw - 28px));
+  max-height:min(64vh,520px); overflow:auto; padding:9px;
+  display:grid; grid-template-columns:1fr 1fr; gap:5px;
+  border:1px solid #ffffff38; border-radius:16px;
+  background:rgba(37,27,51,.96); color:#fff8ff;
+  box-shadow:0 18px 55px #160d2470; backdrop-filter:blur(18px);
+}
+.chapter-index[hidden] { display:none; }
+.chapter-index button {
+  min-height:44px; display:flex; align-items:center; gap:9px;
+  padding:9px 10px; border:1px solid transparent; border-radius:10px;
+  color:#f5eafa; background:transparent; text-align:left; cursor:pointer;
+  font:8px var(--mono); letter-spacing:.045em; transition:background .18s,border-color .18s;
+}
+.chapter-index button:hover { background:#ffffff12; border-color:#ffffff28; }
+.chapter-index button[aria-current="step"] { color:#fff; background:linear-gradient(110deg,#b85e9b55,#7772c655); border-color:#e7b6e766; }
+.chapter-index button span { flex:0 0 21px; color:#d7a9d5; font-size:9px; }
+.chapter-index button[aria-current="step"] span { color:#ffd8ef; }
+@media(max-width:600px) {
+  .chapter-index { bottom:calc(100% + 9px); width:min(350px,calc(100vw - 22px)); padding:8px; gap:4px; }
+  .chapter-index button { min-height:46px; padding:8px; font-size:7px; }
+  .chapter-index-toggle { min-height:40px; padding:6px 8px; gap:5px; font-size:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .chapter-index-toggle i,.chapter-index button { transition:none; }
+}
