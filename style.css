@@ -722,3 +722,41 @@ body[data-chapter="0"] .sound-toggle{background:#fff9}
 @media(prefers-reduced-motion:reduce) {
   .mood-options [data-mood] { transition:none; }
 }
+
+
+/* Distance chapter: a small interactive signal travelling between two places. */
+.distance-signal {
+  width:min(720px,100%); margin:34px auto 25px; padding:18px 20px;
+  display:grid; grid-template-columns:62px minmax(0,1fr) auto; align-items:center; gap:17px;
+  border:1px solid #d9c9e8; border-radius:18px;
+  background:linear-gradient(110deg,#fffaf2 0%,#f6eafa 52%,#edf4ff 100%);
+  box-shadow:0 14px 36px #4c347014;
+}
+.signal-orbit { width:58px;height:58px;position:relative;display:grid;place-items:center;border:1px solid #c9b2dc;border-radius:50%;color:#8156a5; }
+.signal-orbit:before,.signal-orbit:after { content:"";position:absolute;inset:7px;border:1px dashed #c5a9da;border-radius:50%; }
+.signal-orbit:after { inset:-6px;border-color:#dfcce9; }
+.signal-orbit span { width:8px;height:8px;border-radius:50%;background:#e987ba;box-shadow:0 0 0 5px #e987ba24; }
+.signal-orbit i { position:absolute;width:4px;height:4px;right:5px;top:11px;border-radius:50%;background:#668bd8; }
+.signal-orbit b { position:absolute;right:-5px;bottom:0;font-size:13px; }
+.signal-copy { min-width:0; }
+.signal-kicker { font:8px var(--mono);letter-spacing:.14em;color:#826d95; }
+.signal-copy p { margin:5px 0 0;color:#3e3548;font-size:13px;line-height:1.5; }
+.signal-button { border:1px solid #34263d;border-radius:999px;padding:12px 15px;background:#34263d;color:white;font:600 10px var(--mono);letter-spacing:.04em;cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s; }
+.signal-button:hover { transform:translateY(-2px);box-shadow:0 6px 15px #34263d2b; }
+.signal-button span { margin-left:7px; }
+.distance-signal.is-sent .signal-orbit { animation:signalPulse 1.2s ease-out 2; }
+.distance-signal.is-sent .signal-orbit:before { animation:signalRipple 1.2s ease-out 2; }
+.distance-signal.is-sent .signal-orbit:after { animation:signalRipple 1.2s .2s ease-out 2; }
+.distance-signal.is-sent .signal-button { background:#6a4b83; }
+@keyframes signalPulse { 50% { transform:scale(1.12);box-shadow:0 0 0 10px #b78bd526; } }
+@keyframes signalRipple { 0% { transform:scale(.8);opacity:.9; } 100% { transform:scale(1.35);opacity:0; } }
+@media(max-width:600px) {
+  .distance-signal { grid-template-columns:48px minmax(0,1fr); gap:12px; padding:15px; margin:25px auto 20px; }
+  .signal-orbit { width:46px;height:46px; }
+  .signal-copy p { font-size:12px; }
+  .signal-button { grid-column:1/-1;width:100%;min-height:46px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .signal-button { transition:none; }
+  .distance-signal.is-sent .signal-orbit,.distance-signal.is-sent .signal-orbit:before,.distance-signal.is-sent .signal-orbit:after { animation:none; }
+}
