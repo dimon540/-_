@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ff9dcc">
-  <meta name="description" content="Небольшая интерактивная история о дружбе, случайных встречах и продолжении.">
+  <meta name="theme-color" content="#f78cbd">
+  <meta name="description" content="Личный цифровой альбом для Евы — о случайной встрече, 12 января, тысячах километров и дружбе, которая продолжается.">\n  <meta property="og:title" content="Евочка — история, которая продолжается">\n  <meta property="og:description" content="62 950 сообщений. Одна неожиданная встреча. И человек, который стал по-настоящему важным.">\n  <meta property="og:type" content="website">
   <title>Евочка — история, которая продолжается</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
-  <link rel="stylesheet" href="style.css?v=20261130-y2k-full">
+  <link rel="stylesheet" href="style.css?v=20261130-polish-v2">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
   <div class="stars" aria-hidden="true" id="stars"></div>
   <header class="topbar">
     <a class="wordmark" href="#" aria-label="В начало">E<span>✦</span></a>
-    <div class="top-progress"><span id="progress-bar"></span></div>
+    <div class="top-progress" role="progressbar" aria-label="Прогресс истории" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-bar"></span></div>
     <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Включить оригинальную музыку">♫ <span>включить музыку</span></button>
   </header>
 
@@ -54,7 +54,7 @@
       <div class="hero-bottom"><span>01 / НАЧАЛО</span><span>ЛИСТАЙ В СВОЁМ ТЕМПЕ</span></div>
     </section>
 
-    <section class="screen chapter" data-screen="1">
+    <section class="screen chapter" data-screen="2">
       <div class="chapter-number">ГЛАВА 01 <span>·</span> СЛУЧАЙНОСТЬ</div>
       <div class="split-layout">
         <div class="story-copy">
@@ -73,7 +73,7 @@
       </div>
     </section>
 
-    <section class="screen chapter quiet-chapter" data-screen="2">
+    <section class="screen chapter quiet-chapter" data-screen="3">
       <div class="chapter-number">ГЛАВА 02 <span>·</span> ПАУЗА</div>
       <div class="quiet-scene">
         <div class="rain-lines" aria-hidden="true"></div>
@@ -86,7 +86,7 @@
       <button class="primary-button centered" data-next>Дальше <span>↗</span></button>
     </section>
 
-    <section class="screen chapter reunion-chapter" data-screen="3">
+    <section class="screen chapter reunion-chapter" data-screen="4">
       <div class="chapter-number">ГЛАВА 03 <span>·</span> 12 ЯНВАРЯ</div>
       <div class="reunion-intro">
         <p class="eyebrow">СООБЩЕНИЕ, КОТОРОЕ ИЗМЕНИЛО ХОД ИСТОРИИ</p>
@@ -108,7 +108,7 @@
       <button class="text-button" data-next>Продолжить нашу историю <span>→</span></button>
     </section>
 
-    <section class="screen chapter archive-chapter" data-screen="4">
+    <section class="screen chapter archive-chapter" data-screen="5">
       <div class="chapter-number">ГЛАВА 04 <span>·</span> МАЛЕНЬКАЯ ВСЕЛЕННАЯ</div>
       <div class="archive-heading">
         <p class="eyebrow">ЦИФРА, ЗА КОТОРОЙ ГОРАЗДО БОЛЬШЕ</p>
@@ -123,7 +123,7 @@
       <button class="primary-button centered" data-next>К следующей главе <span>↗</span></button>
     </section>
 
-    <section class="screen chapter dream-chapter" data-screen="5">
+    <section class="screen chapter dream-chapter" data-screen="6">
       <div class="chapter-number">СЕКРЕТНАЯ ГЛАВА <span>·</span> PSYCHODREAMS</div>
       <div class="dream-world">
         <div class="dream-moon"></div><div class="dream-dunes dune-one"></div><div class="dream-dunes dune-two"></div>
@@ -141,7 +141,7 @@
       <button class="text-button" data-next>Вернуться из сна <span>→</span></button>
     </section>
 
-    <section class="screen chapter distance-chapter" data-screen="6">
+    <section class="screen chapter distance-chapter" data-screen="7">
       <div class="chapter-number">ГЛАВА 05 <span>·</span> 20 МАЯ</div>
       <div class="distance-scene">
         <div class="map-glow"></div>
@@ -157,7 +157,7 @@
       <button class="primary-button centered" data-next>Осталась последняя глава <span>↗</span></button>
     </section>
 
-    <section class="screen chapter finale" data-screen="7">
+    <section class="screen chapter finale" data-screen="8">
       <div class="final-stars" aria-hidden="true"></div>
       <div class="final-content">
         <p class="eyebrow">ПОСЛЕДНЯЯ ГЛАВА — ПОКА ЧТО</p>
@@ -178,9 +178,9 @@
 
   <nav class="chapter-nav" aria-label="Навигация по истории">
     <button id="prev-button" type="button" aria-label="Предыдущая глава" disabled>←</button>
-    <span id="chapter-label">НАЧАЛО</span>
+    <span id="chapter-label" aria-live="polite">ВСТУПЛЕНИЕ</span>
     <button id="next-button" type="button" aria-label="Следующая глава">→</button>
   </nav>
-  <script src="script.js?v=20261130-y2k-full"></script>
+  <script src="script.js?v=20261130-polish-v2"></script>
 </body>
 </html>
