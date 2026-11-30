@@ -76,7 +76,23 @@
       </div>
     </section>
 
-    <section class="screen chapter quiet-chapter" data-screen="3">
+ 
+    <section class="screen chapter interactive-chapter" data-screen="3">
+      <div class="chapter-number">ИНТЕРАКТИВНАЯ ГЛАВА <span>·</span> МАЛЕНЬКИЕ ДЕТАЛИ</div>
+      <div class="interactive-heading">
+        <p class="eyebrow">НЕ ОБЯЗАТЕЛЬНО ПОМНИТЬ ВСЁ ДО МЕЛОЧЕЙ</p>
+        <h2>Иногда дружба<br><em>состоит из мелочей.</em></h2>
+        <p>Здесь нет правильного порядка. Просто открой несколько маленьких конвертов — каждый хранит одну мысль о нашей истории.</p>
+      </div>
+      <div class="memory-envelope-grid">
+        <button class="memory-envelope" type="button" data-reveal="envelope-one" aria-expanded="false"><span class="envelope-icon">✉</span><b>Случайность</b><small>Открыть конверт</small><span class="envelope-note" id="envelope-one">Иногда важные люди появляются в жизни без предупреждения. Просто однажды оказываются рядом.</span></button>
+        <button class="memory-envelope" type="button" data-reveal="envelope-two" aria-expanded="false"><span class="envelope-icon">♡</span><b>Возвращение</b><small>Открыть конверт</small><span class="envelope-note" id="envelope-two">Не каждый решается сделать первый шаг после долгой тишины. Я очень ценю, что ты тогда решилась.</span></button>
+        <button class="memory-envelope" type="button" data-reveal="envelope-three" aria-expanded="false"><span class="envelope-icon">✦</span><b>Продолжение</b><small>Открыть конверт</small><span class="envelope-note" id="envelope-three">Даже когда между нами километры, в обычном дне всё равно находится место для твоего сообщения.</span></button>
+      </div>
+      <p class="interaction-progress" id="envelope-progress" aria-live="polite">Открыто 0 из 3 конвертов</p>
+      <button class="primary-button centered" data-next>Идём дальше <span>↗</span></button>
+    </section>
+    <section class="screen chapter quiet-chapter" data-screen="4">
       <div class="chapter-number">ГЛАВА 02 <span>·</span> ПАУЗА</div>
       <div class="quiet-scene">
         <div class="rain-lines" aria-hidden="true"></div>
@@ -89,7 +105,7 @@
       <button class="primary-button centered" data-next>Дальше <span>↗</span></button>
     </section>
 
-    <section class="screen chapter reunion-chapter" data-screen="4">
+    <section class="screen chapter reunion-chapter" data-screen="5">
       <div class="chapter-number">ГЛАВА 03 <span>·</span> 12 ЯНВАРЯ</div>
       <div class="reunion-intro">
         <p class="eyebrow">СООБЩЕНИЕ, КОТОРОЕ ИЗМЕНИЛО ХОД ИСТОРИИ</p>
@@ -111,7 +127,24 @@
       <button class="text-button" data-next>Продолжить нашу историю <span>→</span></button>
     </section>
 
-    <section class="screen chapter archive-chapter" data-screen="5">
+
+    <section class="screen chapter interactive-chapter chat-interactive" data-screen="6">
+      <div class="chapter-number">ИНТЕРАКТИВНАЯ ГЛАВА <span>·</span> НАША ПЕРЕПИСКА</div>
+      <div class="interactive-heading">
+        <p class="eyebrow">62 950 СООБЩЕНИЙ — ЭТО НЕ ПРОСТО ЦИФРА</p>
+        <h2>У каждого разговора<br><em>свой ритм.</em></h2>
+        <p>Нажимай на сообщения по очереди. Это не настоящие цитаты из переписки — просто знакомые интонации наших бесконечных разговоров.</p>
+      </div>
+      <div class="chat-playground" id="chat-playground">
+        <div class="chat-line chat-left"><span class="chat-avatar">E</span><button type="button" class="chat-bubble" data-chat-step="1">у меня тут вопрос...</button></div>
+        <div class="chat-line chat-right"><button type="button" class="chat-bubble" data-chat-step="2">я уже немного переживаю 😭</button><span class="chat-avatar avatar-me">Я</span></div>
+        <div class="chat-line chat-left"><span class="chat-avatar">E</span><button type="button" class="chat-bubble" data-chat-step="3">АХАХАХАХА</button></div>
+        <div class="chat-line chat-right"><button type="button" class="chat-bubble" data-chat-step="4">ладно, рассказывай</button><span class="chat-avatar avatar-me">Я</span></div>
+      </div>
+      <p class="chat-instruction" id="chat-instruction" aria-live="polite">Начни с первого сообщения — дальше разговор оживёт.</p>
+      <button class="primary-button centered" data-next>Продолжить <span>↗</span></button>
+    </section>
+    <section class="screen chapter archive-chapter" data-screen="7">
       <div class="chapter-number">ГЛАВА 04 <span>·</span> МАЛЕНЬКАЯ ВСЕЛЕННАЯ</div>
       <div class="archive-heading">
         <p class="eyebrow">ЦИФРА, ЗА КОТОРОЙ ГОРАЗДО БОЛЬШЕ</p>
@@ -126,7 +159,7 @@
       <button class="primary-button centered" data-next>К следующей главе <span>↗</span></button>
     </section>
 
-    <section class="screen chapter dream-chapter" data-screen="6">
+    <section class="screen chapter dream-chapter" data-screen="8">
       <div class="chapter-number">СЕКРЕТНАЯ ГЛАВА <span>·</span> PSYCHODREAMS</div>
       <div class="dream-world">
         <div class="dream-moon"></div><div class="dream-dunes dune-one"></div><div class="dream-dunes dune-two"></div>
@@ -144,7 +177,23 @@
       <button class="text-button" data-next>Вернуться из сна <span>→</span></button>
     </section>
 
-    <section class="screen chapter distance-chapter" data-screen="7">
+
+    <section class="screen chapter interactive-chapter mood-interactive" data-screen="9">
+      <div class="chapter-number">НЕБОЛЬШОЙ БОНУС <span>·</span> ВЫБЕРИ НАСТРОЕНИЕ</div>
+      <div class="interactive-heading">
+        <p class="eyebrow">ЭТОТ МОМЕНТ — ТВОЙ</p>
+        <h2>Какой сегодня<br><em>у тебя вайб?</em></h2>
+        <p>Выбери карточку. Никаких тестов на совместимость и сложных вопросов — просто маленькая персональная открытка.</p>
+      </div>
+      <div class="mood-options" role="group" aria-label="Выбери настроение">
+        <button type="button" data-mood="dreamy"><span>☾</span><b>dreamy</b><small>немного в облаках</small></button>
+        <button type="button" data-mood="chaotic"><span>✷</span><b>chaotic</b><small>энергия на максимум</small></button>
+        <button type="button" data-mood="soft"><span>♡</span><b>soft</b><small>хочется тепла</small></button>
+      </div>
+      <div class="mood-result" id="mood-result" aria-live="polite"><span class="mood-result-icon">✦</span><p>Твоя открытка появится здесь.</p></div>
+      <button class="primary-button centered" data-next>К последней главе <span>↗</span></button>
+    </section>
+    <section class="screen chapter distance-chapter" data-screen="10">
       <div class="chapter-number">ГЛАВА 05 <span>·</span> 20 МАЯ</div>
       <div class="distance-scene">
         <div class="map-glow"></div>
@@ -160,7 +209,7 @@
       <button class="primary-button centered" data-next>Осталась последняя глава <span>↗</span></button>
     </section>
 
-    <section class="screen chapter finale" data-screen="8">
+    <section class="screen chapter finale" data-screen="11">
       <div class="final-stars" aria-hidden="true"></div>
       <div class="final-content">
         <p class="eyebrow">ПОСЛЕДНЯЯ ГЛАВА — ПОКА ЧТО</p>
