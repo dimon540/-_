@@ -834,3 +834,31 @@ body[data-chapter="0"] .sound-toggle{background:#fff9}
 @media(prefers-reduced-motion:reduce) {
   .chapter-index-toggle i,.chapter-index button { transition:none; }
 }
+
+
+/* January 12 keepsakes: optional, tactile expansions inside the timeline. */
+.moment-copy { min-width:0; }
+.moment-open {
+  display:inline-flex; align-items:center; gap:12px; margin-top:10px;
+  padding:8px 0; border:0; border-bottom:1px solid #b99bc4;
+  color:#76518b; background:transparent; cursor:pointer;
+  font:8px var(--mono); letter-spacing:.055em; text-align:left;
+}
+.moment-open span { font-size:15px; line-height:1; transition:transform .2s ease; }
+.moment-open[aria-expanded="true"] span { transform:rotate(45deg); }
+.moment-note {
+  margin-top:13px; padding:15px 16px; border-left:2px solid #c58ab8;
+  border-radius:0 10px 10px 0; background:linear-gradient(100deg,#f8eaf3,#f4effa);
+  color:#46384e;
+}
+.moment-note[hidden] { display:none; }
+.moment-note-label { font:7px var(--mono); letter-spacing:.14em; color:#9a719d; }
+.moment-note p { margin:7px 0 0; font-size:12px; line-height:1.7; }
+@media(max-width:600px) {
+  .moment-open { min-height:40px; font-size:7px; }
+  .moment-note { padding:13px; }
+  .moment-note p { font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .moment-open span { transition:none; }
+}
