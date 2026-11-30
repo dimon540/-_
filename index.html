@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
-  <link rel="stylesheet" href="style.css?v=20261130-mobile-first-v9">
+  <link rel="stylesheet" href="style.css?v=20261130-mobile-first-v10">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -71,7 +71,7 @@
         <div class="art-card dorm-art">
           <div class="window-frame"><div class="window-sky"></div><div class="window-city"></div><div class="window-glow"></div></div>
           <div class="art-caption"><span>МЕСТО, ГДЕ ПЕРЕСЕКЛИСЬ ДОРОГИ</span><b>Случайное начало</b></div>
-          <span class="floating-star star-a">✦</span><span class="floating-star star-b">✧</span>
+          <span class="floating-star star-a">✦</span><button class="floating-star star-b hidden-fragment" type="button" data-fragment="1" aria-label="Найти первую искру" title="Маленькая искра">✧</button>
         </div>
       </div>
     </section>
@@ -110,6 +110,7 @@
         <p class="quiet-text">После большой ссоры мы какое-то время не общались. Четыре месяца — целая глава, которую не хочется переписывать или украшать.</p>
         <p class="quiet-text">Она просто была. Но она не стала концом нашей истории.</p>
         <div class="quiet-footnote">НЕ ВСЁ ВАЖНОЕ ЗАКАНЧИВАЕТСЯ НА ПАУЗЕ</div>
+        <button class="fragment-find fragment-quiet" type="button" data-fragment="2" aria-label="Найти вторую искру">✦ <span>что-то осталось между строк</span></button>
       </div>
       <button class="primary-button centered" data-next>Дальше <span>↗</span></button>
     </section>
@@ -164,6 +165,7 @@
       <div class="chat-universe" aria-label="Декоративные фрагменты переписки">
         <span class="chat-chip chip-one">ахахах</span><span class="chat-chip chip-two">ну ты даёшь</span><span class="chat-chip chip-three">✨</span><span class="chat-chip chip-four">погоди</span><span class="chat-chip chip-five">Евуська</span><span class="chat-chip chip-six">))))</span>
         <div class="chat-core">62 950<br><small>и это ещё не всё</small></div>
+        <button class="fragment-find fragment-archive" type="button" data-fragment="3" aria-label="Найти третью искру">✧</button>
       </div>
       <button class="primary-button centered" data-next>К следующей главе <span>↗</span></button>
     </section>
@@ -208,6 +210,7 @@
       <div class="chapter-number">ГЛАВА 05 <span>·</span> 20 МАЯ</div>
       <div class="distance-scene">
         <div class="map-glow"></div>
+        <button class="fragment-find fragment-distance" type="button" data-fragment="4" aria-label="Найти четвёртую искру">✦</button>
         <div class="place place-ua"><span class="place-dot"></span><b>Украина</b><small>здесь моя часть истории</small></div>
         <div class="distance-arc"><span>тысячи километров</span></div>
         <div class="place place-de"><span class="place-dot"></span><b>Германия</b><small>там теперь твоя жизнь</small></div>
@@ -240,6 +243,7 @@
           <p class="letter-last">Это не история о том, что уже закончилось. Это история, у которой есть продолжение. ❤️</p>
           <p class="signature">Твой друг</p>
         </div>
+        <div class="secret-postscript" id="secret-postscript" hidden aria-live="polite"><span class="postscript-kicker">СЕКРЕТНЫЙ ПОСТСКРИПТУМ · 4/4</span><h3>Ты нашла все маленькие искры.</h3><p>Наверное, в нашей истории тоже не всё самое важное сразу бросается в глаза. Иногда его нужно просто заметить. Спасибо, что замечаешь.</p><span class="postscript-mark">✦ E ✦</span></div>
         <button class="primary-button" id="restart-button" type="button" hidden>Пройти ещё раз <span>↻</span></button>
         <p class="final-small">Евочка · Евуська · Ева</p>
       </div>
@@ -251,6 +255,6 @@
     <span id="chapter-label" aria-live="polite">ВСТУПЛЕНИЕ</span>
     <button id="next-button" type="button" aria-label="Следующая глава">→</button>
   </nav>
-  <script src="script.js?v=20261130-mobile-first-v9"></script>
+  <script src="script.js?v=20261130-mobile-first-v10"></script>
 </body>
 </html>
