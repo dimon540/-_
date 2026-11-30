@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
-  <link rel="stylesheet" href="style.css?v=20261130-interactive-v3">
+  <link rel="stylesheet" href="style.css?v=20261130-paper-motion-v4">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -85,9 +85,18 @@
         <p>Здесь нет правильного порядка. Просто открой несколько маленьких конвертов — каждый хранит одну мысль о нашей истории.</p>
       </div>
       <div class="memory-envelope-grid">
-        <button class="memory-envelope" type="button" data-reveal="envelope-one" aria-expanded="false"><span class="envelope-icon">✉</span><b>Случайность</b><small>Открыть конверт</small><span class="envelope-note" id="envelope-one">Иногда важные люди появляются в жизни без предупреждения. Просто однажды оказываются рядом.</span></button>
-        <button class="memory-envelope" type="button" data-reveal="envelope-two" aria-expanded="false"><span class="envelope-icon">♡</span><b>Возвращение</b><small>Открыть конверт</small><span class="envelope-note" id="envelope-two">Не каждый решается сделать первый шаг после долгой тишины. Я очень ценю, что ты тогда решилась.</span></button>
-        <button class="memory-envelope" type="button" data-reveal="envelope-three" aria-expanded="false"><span class="envelope-icon">✦</span><b>Продолжение</b><small>Открыть конверт</small><span class="envelope-note" id="envelope-three">Даже когда между нами километры, в обычном дне всё равно находится место для твоего сообщения.</span></button>
+        <button class="memory-envelope" type="button" data-reveal="envelope-one" aria-expanded="false" aria-label="Открыть конверт: Случайность">
+          <span class="envelope-visual envelope-rose" aria-hidden="true"><span class="envelope-paper"><span class="paper-rule"></span><span class="envelope-note" id="envelope-one">Иногда важные люди появляются в жизни без предупреждения. Просто однажды оказываются рядом.</span></span><span class="envelope-back"></span><span class="envelope-flap"></span><span class="envelope-front"></span><span class="envelope-seal">E</span><span class="envelope-sparkle">✦</span></span>
+          <b>Случайность</b><small>НАЖМИ, ЧТОБЫ ВСКРЫТЬ ПЕЧАТЬ</small>
+        </button>
+        <button class="memory-envelope" type="button" data-reveal="envelope-two" aria-expanded="false" aria-label="Открыть конверт: Возвращение">
+          <span class="envelope-visual envelope-lilac" aria-hidden="true"><span class="envelope-paper"><span class="paper-rule"></span><span class="envelope-note" id="envelope-two">Не каждый решается сделать первый шаг после долгой тишины. Я очень ценю, что ты тогда решилась.</span></span><span class="envelope-back"></span><span class="envelope-flap"></span><span class="envelope-front"></span><span class="envelope-seal">♡</span><span class="envelope-sparkle">✧</span></span>
+          <b>Возвращение</b><small>НАЖМИ, ЧТОБЫ ВСКРЫТЬ ПЕЧАТЬ</small>
+        </button>
+        <button class="memory-envelope" type="button" data-reveal="envelope-three" aria-expanded="false" aria-label="Открыть конверт: Продолжение">
+          <span class="envelope-visual envelope-mint" aria-hidden="true"><span class="envelope-paper"><span class="paper-rule"></span><span class="envelope-note" id="envelope-three">Даже когда между нами километры, в обычном дне всё равно находится место для твоего сообщения.</span></span><span class="envelope-back"></span><span class="envelope-flap"></span><span class="envelope-front"></span><span class="envelope-seal">✦</span><span class="envelope-sparkle">✧</span></span>
+          <b>Продолжение</b><small>НАЖМИ, ЧТОБЫ ВСКРЫТЬ ПЕЧАТЬ</small>
+        </button>
       </div>
       <p class="interaction-progress" id="envelope-progress" aria-live="polite">Открыто 0 из 3 конвертов</p>
       <button class="primary-button centered" data-next>Идём дальше <span>↗</span></button>
@@ -171,6 +180,8 @@
           <p class="secret-message" id="secret-message" aria-live="polite">Некоторые места не нуждаются в объяснениях. Ботанический сад — одно из них. 🌿</p>
         </div>
         <span class="dream-star ds-one">✦</span><span class="dream-star ds-two">✧</span><span class="dream-star ds-three">✦</span>
+        <div class="constellation-game" aria-label="Собери созвездие"><span class="constellation-label">СОБЕРИ ТРИ ЗВЕЗДЫ</span><button type="button" class="constellation-node node-a" data-constellation="1" aria-label="Первая звезда">✦</button><button type="button" class="constellation-node node-b" data-constellation="2" aria-label="Вторая звезда">✧</button><button type="button" class="constellation-node node-c" data-constellation="3" aria-label="Третья звезда">✦</button><span class="constellation-line line-a"></span><span class="constellation-line line-b"></span></div>
+        <p class="constellation-status" id="constellation-status" aria-live="polite">Три маленькие звезды спрятались в этом сне.</p>
       </div>
       <div class="song-memories"><span class="song-label">ДВЕ ПЕСНИ, С КОТОРЫМИ У ТЕБЯ СВЯЗАНЫ ВОСПОМИНАНИЯ</span><article class="spotify-track track-one"><div class="track-cover cover-psychodreams"><span class="cover-orbit"></span><b>PSYCHO<br>DREAMS</b><small>KILL EVA</small></div><div class="track-info"><span class="track-kicker">ТРЕК 01 · ЛИЧНАЯ АССОЦИАЦИЯ</span><h3>Psychodreams</h3><p>Kill Eva</p><div class="track-progress"><i></i></div><div class="track-meta"><span>ПЕСНЯ, КОТОРАЯ НАПОМИНАЕТ О ТЕБЕ</span><span>✦</span></div></div><span class="track-play" aria-hidden="true">▶</span></article><article class="spotify-track track-two"><div class="track-cover cover-artemas"><span class="cover-glow"></span><b>ARTEMAS</b><small>I LIKE THE WAY YOU KISS ME</small></div><div class="track-info"><span class="track-kicker">ТРЕК 02 · ЛИЧНАЯ АССОЦИАЦИЯ</span><h3>I Like the Way You Kiss Me</h3><p>Artemas</p><div class="track-progress"><i></i></div><div class="track-meta"><span>ЕЩЁ ОДНА ЧАСТЬ ЭТОГО САУНДТРЕКА</span><span>✦</span></div></div><span class="track-play" aria-hidden="true">▶</span></article><p class="song-disclaimer">Две песни, которые у меня ассоциируются с тобой. Это оформление — часть нашей истории, а не переход на сторонний сервис.</p></div>
       <p class="inspired-note">Маленькая отсылка к Hypnos Sandy и твоему нику — без чужих игровых картинок, только наше собственное пространство.</p>
@@ -233,6 +244,6 @@
     <span id="chapter-label" aria-live="polite">ВСТУПЛЕНИЕ</span>
     <button id="next-button" type="button" aria-label="Следующая глава">→</button>
   </nav>
-  <script src="script.js?v=20261130-interactive-v3"></script>
+  <script src="script.js?v=20261130-paper-motion-v4"></script>
 </body>
 </html>
