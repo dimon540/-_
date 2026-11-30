@@ -19,3 +19,34 @@ body.music-playing .moon-mark span{animation:starSpin 12s linear infinite}
 .song-memory small{margin-top:5px;color:#b8accd;font-size:9px;line-height:1.5}
 .song-memories>p{grid-column:1/-1;margin:0;color:#a89dbd;font-size:9px;line-height:1.6}
 @media(max-width:600px){.hero-actions{flex-direction:column}.hero-actions button{width:min(100%,280px)}.song-memories{grid-template-columns:1fr}.song-label,.song-memories>p{grid-column:1}}
+
+/* Spotify-inspired personal soundtrack cards */
+.song-memories{width:min(100%,820px);grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:25px 0 12px}
+.song-label{font-size:9px;color:#bdb4d1;letter-spacing:.2em}
+.spotify-track{min-width:0;position:relative;display:flex;align-items:center;gap:15px;padding:13px 15px 13px 13px;border:1px solid #ffffff12;border-radius:13px;background:linear-gradient(135deg,#20232b,#171923 72%);box-shadow:0 12px 34px #0003;overflow:hidden;transition:transform .28s,border-color .28s,background .28s}
+.spotify-track:hover{transform:translateY(-4px);border-color:#ffffff30;background:linear-gradient(135deg,#292d35,#191b25)}
+.track-cover{width:94px;height:94px;flex:0 0 94px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;border-radius:5px;box-shadow:0 5px 18px #0005}
+.track-cover b{position:relative;z-index:1;font:800 14px/1.02 var(--sans);letter-spacing:-.06em;color:#fff;text-shadow:0 2px 12px #0008}
+.track-cover small{position:relative;z-index:1;margin-top:5px;font-size:7px;letter-spacing:.13em;color:#fffd}
+.cover-psychodreams{background:radial-gradient(circle at 65% 25%,#e8b3dc 0,#9765a8 18%,transparent 42%),linear-gradient(145deg,#17132f,#4e376f 55%,#15152b)}
+.cover-psychodreams:after{content:"";position:absolute;width:72px;height:72px;border:1px solid #f8d7ff9c;border-radius:50%;right:-15px;top:-10px;box-shadow:0 0 25px #e5a8ff70,inset 0 0 20px #e5a8ff35}
+.cover-orbit{position:absolute;width:100px;height:33px;border:1px solid #f3d4ff9c;border-radius:50%;transform:rotate(-34deg);right:-27px;top:26px}
+.cover-artemas{background:radial-gradient(circle at 72% 25%,#f2d5bf 0,#b77b69 17%,transparent 45%),linear-gradient(145deg,#191b29,#72504e 58%,#24202d)}
+.cover-artemas:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#ffffff18 50%,transparent 70%);transform:skewX(-20deg)}
+.cover-artemas b{font-size:16px;letter-spacing:.02em}.cover-artemas small{font-size:6px;line-height:1.3;max-width:72px}
+.track-info{flex:1;min-width:0}.track-kicker{font-size:7px;letter-spacing:.13em;color:#aaaeb8}
+.track-info h3{font:700 15px/1.3 var(--sans);letter-spacing:-.025em;color:#fff;margin:7px 0 2px;overflow-wrap:anywhere}
+.track-info p{margin:0;color:#b5b8c0;font-size:11px}.track-progress{height:3px;background:#ffffff24;border-radius:5px;margin:13px 0 8px;overflow:hidden}
+.track-progress i{display:block;height:100%;width:38%;background:#c4c8d0;border-radius:5px}.track-two .track-progress i{width:66%}
+.track-meta{display:flex;justify-content:space-between;gap:8px;color:#969ba5;font-size:6px;letter-spacing:.08em;line-height:1.4}.track-meta span:last-child{color:#b9e4c9;font-size:10px}
+.track-play{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#1ed760;color:#101810;font-size:12px;padding-left:2px;box-shadow:0 4px 14px #1ed76030}
+.song-disclaimer{grid-column:1/-1;margin:0;color:#999eaa;font-size:9px;line-height:1.6}
+@media(max-width:760px){.song-memories{grid-template-columns:1fr}.song-disclaimer{grid-column:1}}
+/* More deliberate chapter transitions */
+.screen.active{animation:chapterArrive .72s cubic-bezier(.2,.75,.25,1) both}
+@keyframes chapterArrive{0%{opacity:0;filter:blur(7px);transform:translateY(12px) scale(.992)}55%{opacity:1;filter:blur(0);transform:translateY(-2px) scale(1)}100%{opacity:1;filter:blur(0);transform:none}}
+.screen.active .eyebrow,.screen.active h2{animation:contentArrive .8s .08s both}
+@keyframes contentArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.chapter-nav{transition:opacity .25s,transform .35s}
+.chapter-nav button:hover:not(:disabled){background:#ffffff24;transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.screen.active,.screen.active .eyebrow,.screen.active h2{animation:none}}
