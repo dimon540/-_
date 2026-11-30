@@ -37,7 +37,7 @@
     current=target;
     updateNavigation();
     if(current===7)animateCounter();
-    window.scrollTo({top:0,behavior:reducedMotion.matches?"auto":"instant"});
+    window.scrollTo({top:0,behavior:reducedMotion.matches?"auto":"smooth"});
     window.setTimeout(()=>{
       outgoing.classList.remove("is-leaving");
       incoming.classList.remove("is-entering");
@@ -173,16 +173,38 @@
 
 
 
-  // Openable memory envelopes: reveal one personal thought at a time.
+  // Paper envelopes: break the wax seal, lift the flap and slide the letter out.
   const envelopes=[...document.querySelectorAll("[data-reveal]")];
   const envelopeProgress=document.getElementById("envelope-progress");
-  envelopes.forEach(button=>{
+  envelopes.forEach((button,index)=>{
     button.setAttribute("aria-expanded","false");
     button.addEventListener("click",()=>{
       const opened=button.classList.toggle("is-open");
       button.setAttribute("aria-expanded",String(opened));
+      button.querySelector("small").textContent=opened?"КОНВЕРТ ОТКРЫТ · НАЖМИ, ЧТОБЫ СЛОЖИТЬ":"НАЖМИ, ЧТОБЫ ВСКРЫТЬ ПЕЧАТЬ";
       const count=envelopes.filter(item=>item.classList.contains("is-open")).length;
-      envelopeProgress.textContent="Открыто "+count+" из "+envelopes.length+" конвертов";
+      envelopeProgress.textContent=count===3?"Все три письма прочитаны. Маленький архив теперь твой. ♡":"Открыто "+count+" из "+envelopes.length+" конвертов";
+      button.querySelector(".envelope-seal").style.setProperty("--seal-pop",String(index));
+    });
+  });
+
+  // Hidden constellation: find all three stars to unlock a tiny bonus line.
+  const constellation=document.querySelector(".constellation-game");
+  const constellationStatus=document.getElementById("constellation-status");
+  const constellationNodes=[...document.querySelectorAll("[data-constellation]")];
+  constellationNodes.forEach((node,index)=>{
+    node.addEventListener("click",()=>{
+      node.classList.add("is-lit");
+      const count=constellationNodes.filter(item=>item.classList.contains("is-lit")).length;
+      constellation.classList.toggle("has-one",count>=1);
+      constellation.classList.toggle("has-two",count>=2);
+      if(count===3){
+        constellation.classList.add("complete");
+        constellationStatus.textContent="Созвездие собрано. Даже на расстоянии можно оставаться частью одного маленького мира. ✦";
+        constellationNodes.forEach(item=>item.disabled=true);
+      }else{
+        constellationStatus.textContent="Звёзд найдено: "+count+" из 3. Осталось совсем немного.";
+      }
     });
   });
 
