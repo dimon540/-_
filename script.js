@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const screens=[...document.querySelectorAll(".screen")],progress=document.getElementById("progress-bar"),label=document.getElementById("chapter-label"),prev=document.getElementById("prev-button"),next=document.getElementById("next-button"),soundButton=document.getElementById("sound-toggle"),musicStart=document.getElementById("music-start");
-const labels=["НАЧАЛО","СЛУЧАЙНОСТЬ","ПАУЗА","12 ЯНВАРЯ","62 950","PSYCHODREAMS","РАССТОЯНИЕ","ПРОДОЛЖЕНИЕ"];
+const labels=["ВСТУПЛЕНИЕ","ДЛЯ ТЕБЯ","СЛУЧАЙНОСТЬ","ПАУЗА","12 ЯНВАРЯ","62 950","PSYCHODREAMS","РАССТОЯНИЕ","ПРОДОЛЖЕНИЕ"];
 let current=0,audio=null,musicOn=false,musicTimer=null,master=null,step=0;
 const chords=[[130.81,164.81,196],[110,146.83,174.61],[98,130.81,164.81],[116.54,146.83,174.61]];
 let transitionBusy=false;
@@ -21,14 +21,14 @@ function showScreen(index){
  progress.style.width=(current/(screens.length-1)*100)+"%";
  label.textContent=labels[current];
  prev.disabled=current===0;next.disabled=current===screens.length-1;
- if(current===4)animateCounter();
+ if(current===5)animateCounter();
  document.body.dataset.chapter=String(current);
  window.scrollTo({top:0,behavior:"auto"});
  window.setTimeout(()=>{
    outgoing.classList.remove("is-leaving");
    chapterNav.classList.remove("is-transitioning");
    transitionBusy=false;
- },650);
+ },900);
 }
 document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>showScreen(current+1)));prev.addEventListener("click",()=>showScreen(current-1));next.addEventListener("click",()=>showScreen(current+1));document.getElementById("restart-button").addEventListener("click",()=>showScreen(0));document.querySelector(".wordmark").addEventListener("click",e=>{e.preventDefault();showScreen(0);});
 let counterPlayed=false;function animateCounter(){if(counterPlayed)return;counterPlayed=true;const el=document.querySelector(".counter"),start=performance.now(),duration=1700;function tick(now){const t=Math.min(1,(now-start)/duration);el.textContent=Math.floor(62950*(1-Math.pow(1-t,4))).toLocaleString("ru-RU").replace(/\u00a0/g," ");if(t<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);}
@@ -41,5 +41,5 @@ function scheduleMusic(){if(!audio||!musicOn)return;const now=audio.currentTime,
 async function startMusic(){if(musicOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Web Audio unavailable");audio=new AC();if(audio.state==="suspended")await audio.resume();master=audio.createGain();master.gain.value=.0001;const comp=audio.createDynamicsCompressor();comp.threshold.value=-30;comp.knee.value=24;comp.ratio.value=2.2;comp.attack.value=.08;comp.release.value=.8;const rev=makeReverb(audio),wet=audio.createGain();wet.gain.value=.3;master.connect(comp);master.connect(rev);rev.connect(wet);wet.connect(comp);comp.connect(audio.destination);master.gain.setTargetAtTime(.48,audio.currentTime,2.2);musicOn=true;step=0;scheduleMusic();musicTimer=window.setInterval(scheduleMusic,8000);syncMusicButtons();}catch(e){soundButton.title="Не удалось включить музыку в этом браузере";soundButton.setAttribute("aria-label","Музыка недоступна");}}
 function stopMusic(){if(!musicOn)return;musicOn=false;if(musicTimer)window.clearInterval(musicTimer);musicTimer=null;if(audio&&master)master.gain.setTargetAtTime(.0001,audio.currentTime,.7);const old=audio;audio=null;master=null;window.setTimeout(()=>{if(!musicOn&&old)old.close().catch(()=>{});},2600);syncMusicButtons();}
 function syncMusicButtons(){soundButton.setAttribute("aria-pressed",String(musicOn));soundButton.innerHTML=musicOn?'♫ <span>выключить музыку</span>':'♫ <span>включить музыку</span>';soundButton.title=musicOn?"Выключить музыку":"Включить фоновую музыку";if(musicStart){musicStart.textContent=musicOn?"Ⅱ Выключить музыку":"♫ Включить музыку";musicStart.classList.toggle("playing",musicOn);}document.body.classList.toggle("music-playing",musicOn);}
-function toggleMusic(){if(musicOn)stopMusic();else startMusic();}soundButton.addEventListener("click",toggleMusic);musicStart.addEventListener("click",toggleMusic);document.addEventListener("visibilitychange",()=>{if(document.hidden&&musicOn)stopMusic();});window.addEventListener("pagehide",stopMusic);showScreen(0);
+function toggleMusic(){if(musicOn)stopMusic();else startMusic();}soundButton.addEventListener("click",toggleMusic);musicStart.addEventListener("click",toggleMusic);document.addEventListener("visibilitychange",()=>{if(document.hidden&&musicOn)stopMusic();});window.addEventListener("pagehide",stopMusic);\n document.body.dataset.chapter="0";\n progress.style.width="0%";\n label.textContent=labels[0];\n prev.disabled=true;next.disabled=false;\n screens.forEach((screen,index)=>{screen.setAttribute("aria-hidden",String(index!==0));});
 })();
