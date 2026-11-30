@@ -272,6 +272,22 @@
     chatReplay.hidden=true;
   });
 
+  // The final note unfolds on request, preserving the last chapter as a deliberate moment.
+  const finalOpen=document.getElementById("final-open");
+  const finalLetter=document.getElementById("final-letter");
+  const finalPrompt=document.getElementById("final-prompt");
+  const restartButton=document.getElementById("restart-button");
+  finalOpen.addEventListener("click",()=>{
+    finalOpen.setAttribute("aria-expanded","true");
+    finalOpen.disabled=true;
+    finalOpen.textContent="♡ Письмо открыто";
+    finalPrompt.textContent="Несколько слов, которые хотелось оставить именно тебе.";
+    finalLetter.setAttribute("aria-hidden","false");
+    finalLetter.classList.add("is-opening");
+    restartButton.hidden=false;
+    window.setTimeout(()=>finalLetter.classList.add("is-open"),900);
+  });
+
   // Mood cards produce a small tailored postcard, without collecting or storing a choice.
   const moodCopy={
     dreamy:"Сегодня можно никуда не торопиться. Пусть день будет похож на любимую дораму: немного красивых кадров, немного музыки и побольше спокойствия. ☾",
