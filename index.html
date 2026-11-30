@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
-  <link rel="stylesheet" href="style.css?v=20261130-track-notes-v14">
+  <link rel="stylesheet" href="style.css?v=20261130-accessibility-v15">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -51,7 +51,7 @@
         <div class="moon-mark reveal"><span>✦</span><i></i></div>
         <h1 class="reveal">Евочка,<br><em>это для тебя.</em></h1>
         <p class="hero-copy reveal">Не поздравление и не большая речь.<br>Просто маленькое путешествие по нашей истории.</p>
-        <div class="hero-actions"><button class="primary-button reveal" data-next>Начать историю <span>↗</span></button><button class="music-start reveal" id="music-start" type="button">♫ Включить музыку</button></div>
+        <div class="hero-actions"><button type="button" class="primary-button reveal" data-next>Начать историю <span>↗</span></button><button class="music-start reveal" id="music-start" type="button">♫ Включить музыку</button></div>
         <p class="tiny-note reveal">Оригинальный саундтрек создаётся прямо в браузере · музыка включается по твоему желанию</p>
       </div>
       <div class="hero-bottom"><span>01 / НАЧАЛО</span><span>ЛИСТАЙ В СВОЁМ ТЕМПЕ</span></div>
@@ -66,7 +66,7 @@
           <p>Мы познакомились совершенно случайно. Ты приехала в общежитие, в котором я уже жил. Два человека, у каждого своя история и свой путь — и вдруг они пересеклись в одном месте.</p>
           <p>Тогда никто из нас не мог знать, насколько важным станет это знакомство.</p>
           <div class="memory-stamp"><span>✦</span><div><b>Маленькая случайность</b><small>которая оказалась совсем не маленькой</small></div></div>
-          <button class="text-button" data-next>Посмотреть, что было дальше <span>→</span></button>
+          <button type="button" class="text-button" data-next>Посмотреть, что было дальше <span>→</span></button>
         </div>
         <div class="art-card dorm-art">
           <div class="window-frame"><div class="window-sky"></div><div class="window-city"></div><div class="window-glow"></div></div>
@@ -99,7 +99,7 @@
         </button>
       </div>
       <p class="interaction-progress" id="envelope-progress" aria-live="polite">Открыто 0 из 3 конвертов</p>
-      <button class="primary-button centered" data-next>Идём дальше <span>↗</span></button>
+      <button type="button" class="primary-button centered" data-next>Идём дальше <span>↗</span></button>
     </section>
     <section class="screen chapter quiet-chapter" data-screen="4">
       <div class="chapter-number">ГЛАВА 02 <span>·</span> ПАУЗА</div>
@@ -112,7 +112,7 @@
         <div class="quiet-footnote">НЕ ВСЁ ВАЖНОЕ ЗАКАНЧИВАЕТСЯ НА ПАУЗЕ</div>
         <button class="fragment-find fragment-quiet" type="button" data-fragment="2" aria-label="Найти вторую искру">✦ <span>что-то осталось между строк</span></button>
       </div>
-      <button class="primary-button centered" data-next>Дальше <span>↗</span></button>
+      <button type="button" class="primary-button centered" data-next>Дальше <span>↗</span></button>
     </section>
 
     <section class="screen chapter reunion-chapter" data-screen="5">
@@ -134,7 +134,7 @@
         </article>
       </div>
       <p class="reunion-after">И я правда рад, что ты тогда пришла, Евуська.</p>
-      <button class="text-button" data-next>Продолжить нашу историю <span>→</span></button>
+      <button type="button" class="text-button" data-next>Продолжить нашу историю <span>→</span></button>
     </section>
 
 
@@ -152,7 +152,7 @@
         <div class="chat-line chat-right"><button type="button" class="chat-bubble" data-chat-step="4">ладно, рассказывай</button><span class="chat-avatar avatar-me">Я</span></div>
       </div>
       <p class="chat-instruction" id="chat-instruction" aria-live="polite">Начни с первого сообщения — дальше разговор оживёт.</p>
-      <button class="primary-button centered" data-next>Продолжить <span>↗</span></button>
+      <button type="button" class="primary-button centered" data-next>Продолжить <span>↗</span></button>
     </section>
     <section class="screen chapter archive-chapter" data-screen="7">
       <div class="chapter-number">ГЛАВА 04 <span>·</span> МАЛЕНЬКАЯ ВСЕЛЕННАЯ</div>
@@ -167,7 +167,7 @@
         <div class="chat-core">62 950<br><small>и это ещё не всё</small></div>
         <button class="fragment-find fragment-archive" type="button" data-fragment="3" aria-label="Найти третью искру">✧</button>
       </div>
-      <button class="primary-button centered" data-next>К следующей главе <span>↗</span></button>
+      <button type="button" class="primary-button centered" data-next>К следующей главе <span>↗</span></button>
     </section>
 
     <section class="screen chapter dream-chapter" data-screen="8">
@@ -187,7 +187,7 @@
       </div>
       <div class="song-memories"><span class="song-label">ДВЕ ПЕСНИ, С КОТОРЫМИ У ТЕБЯ СВЯЗАНЫ ВОСПОМИНАНИЯ</span><article class="spotify-track track-one"><div class="track-cover cover-psychodreams"><span class="cover-orbit"></span><b>PSYCHO<br>DREAMS</b><small>KILL EVA</small></div><div class="track-info"><span class="track-kicker">ТРЕК 01 · ЛИЧНАЯ АССОЦИАЦИЯ</span><h3>Psychodreams</h3><p>Kill Eva</p><div class="track-progress"><i></i></div><div class="track-meta"><span>ПЕСНЯ, КОТОРАЯ НАПОМИНАЕТ О ТЕБЕ</span><span>✦</span></div><button class="track-memory-toggle" type="button" aria-expanded="false" aria-controls="track-note-one">Почему она здесь <span>＋</span></button><p class="track-memory-note" id="track-note-one" hidden>Название этой песни перекликается с твоим ником Psychodreams. Одна из тех маленьких ассоциаций, которые сразу напоминают о тебе.</p></div><span class="track-mark" aria-hidden="true">✧</span></article><article class="spotify-track track-two"><div class="track-cover cover-artemas"><span class="cover-glow"></span><b>ARTEMAS</b><small>I LIKE THE WAY YOU KISS ME</small></div><div class="track-info"><span class="track-kicker">ТРЕК 02 · ЛИЧНАЯ АССОЦИАЦИЯ</span><h3>I Like the Way You Kiss Me</h3><p>Artemas</p><div class="track-progress"><i></i></div><div class="track-meta"><span>ЕЩЁ ОДНА ЧАСТЬ ЭТОГО САУНДТРЕКА</span><span>✦</span></div><button class="track-memory-toggle" type="button" aria-expanded="false" aria-controls="track-note-two">Почему она здесь <span>＋</span></button><p class="track-memory-note" id="track-note-two" hidden>Ещё одна песня, которая у меня ассоциируется с тобой. Просто оставлю её здесь — без переходов и лишних объяснений.</p></div><span class="track-mark" aria-hidden="true">✧</span></article><p class="song-disclaimer">Две песни, которые у меня ассоциируются с тобой. Это оформление — часть нашей истории, а не переход на сторонний сервис.</p></div>
       <p class="inspired-note">Маленькая отсылка к Hypnos Sandy и твоему нику — без чужих игровых картинок, только наше собственное пространство.</p>
-      <button class="text-button" data-next>Вернуться из сна <span>→</span></button>
+      <button type="button" class="text-button" data-next>Вернуться из сна <span>→</span></button>
     </section>
 
 
@@ -204,7 +204,7 @@
         <button type="button" data-mood="soft"><span>♡</span><b>soft</b><small>хочется тепла</small></button>
       </div>
       <div class="mood-result" id="mood-result" aria-live="polite"><span class="mood-result-icon">✦</span><p>Твоя открытка появится здесь.</p></div>
-      <button class="primary-button centered" data-next>К последней главе <span>↗</span></button>
+      <button type="button" class="primary-button centered" data-next>К последней главе <span>↗</span></button>
     </section>
     <section class="screen chapter distance-chapter" data-screen="10">
       <div class="chapter-number">ГЛАВА 05 <span>·</span> 20 МАЯ</div>
@@ -225,7 +225,7 @@
         <div class="signal-copy"><span class="signal-kicker">МАЛЕНЬКИЙ ЭКСПЕРИМЕНТ</span><p id="signal-message" aria-live="polite">Можно отправить один маленький сигнал через все эти километры.</p></div>
         <button class="signal-button" id="signal-button" type="button" aria-pressed="false">Отправить сигнал <span>↗</span></button>
       </div>
-      <button class="primary-button centered" data-next>Осталась последняя глава <span>↗</span></button>
+      <button type="button" class="primary-button centered" data-next>Осталась последняя глава <span>↗</span></button>
     </section>
 
     <section class="screen chapter finale" data-screen="11">
@@ -256,6 +256,6 @@
     <div class="chapter-index" id="chapter-index" hidden aria-label="Оглавление истории"></div>
     <button id="next-button" type="button" aria-label="Следующая глава">→</button>
   </nav>
-  <script src="script.js?v=20261130-track-notes-v14"></script>
+  <script src="script.js?v=20261130-accessibility-v15"></script>
 </body>
 </html>
