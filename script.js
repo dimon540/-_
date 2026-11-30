@@ -35,6 +35,7 @@
     incoming.classList.add("active","is-entering");
     incoming.setAttribute("aria-hidden","false");
     current=target;
+    if(target===0)resetStoryInteractions();
     if(target===11&&typeof finalOpen!=="undefined"){
       finalOpen.disabled=false;
       finalOpen.setAttribute("aria-expanded","false");
@@ -314,6 +315,41 @@
       requestAnimationFrame(()=>moodResult.classList.add("is-revealed"));
     });
   });
+
+  // A full replay starts with every small discovery fresh, just like opening the gift for the first time.
+  function resetStoryInteractions(){
+    envelopes.forEach(button=>{
+      button.classList.remove("is-open");
+      button.setAttribute("aria-expanded","false");
+      const hint=button.querySelector("small");
+      if(hint)hint.textContent="НАЖМИ, ЧТОБЫ ВСКРЫТЬ ПЕЧАТЬ";
+    });
+    envelopeProgress.textContent="Открыто 0 из 3 конвертов";
+    chatStep=1;
+    chatBubbles.forEach((button,index)=>{
+      button.disabled=index!==0;
+      button.classList.toggle("is-ready",index===0);
+      button.classList.remove("is-seen");
+    });
+    chatInstruction.textContent="Начни с первого сообщения — дальше разговор оживёт.";
+    chatReplay.hidden=true;
+    constellation.classList.remove("has-one","has-two","complete");
+    constellationNodes.forEach(node=>{node.classList.remove("is-lit");node.disabled=false;});
+    constellationStatus.textContent="Три маленькие звезды спрятались в этом сне.";
+    secretMessage.classList.remove("visible");
+    secretButton.setAttribute("aria-expanded","false");
+    secretButton.innerHTML="Найти секрет <span>✦</span>";
+    document.querySelectorAll("[data-mood]").forEach(button=>button.setAttribute("aria-pressed","false"));
+    moodResult.classList.remove("is-revealed");
+    moodResult.replaceChildren();
+    finalOpen.disabled=false;
+    finalOpen.setAttribute("aria-expanded","false");
+    finalOpen.textContent="✉ Открыть письмо";
+    finalLetter.classList.remove("is-opening","is-open");
+    finalLetter.setAttribute("aria-hidden","true");
+    finalPrompt.textContent="Здесь осталось самое личное. Открой последнее письмо.";
+    restartButton.hidden=true;
+  }
 
   screens.forEach((screen,index)=>screen.setAttribute("aria-hidden",String(index!==0)));
   updateNavigation();
