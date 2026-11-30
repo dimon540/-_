@@ -302,6 +302,25 @@
     window.setTimeout(()=>finalLetter.classList.add("is-open"),900);
   });
 
+  // Four tiny sparks are hidden across the story; finding all four unlocks a private postscript.
+  const fragments=[...document.querySelectorAll("[data-fragment]")];
+  const secretPostscript=document.getElementById("secret-postscript");
+  const foundFragments=new Set();
+  fragments.forEach(button=>{
+    button.addEventListener("click",()=>{
+      const id=button.dataset.fragment;
+      if(foundFragments.has(id))return;
+      foundFragments.add(id);
+      button.classList.add("is-found");
+      button.setAttribute("aria-label","Искра найдена");
+      button.setAttribute("aria-pressed","true");
+      if(foundFragments.size===4){
+        secretPostscript.hidden=false;
+        secretPostscript.scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"nearest"});
+      }
+    });
+  });
+
   // A small, one-tap signal makes the distance chapter something to feel, not only read.
   const signalCard=document.querySelector(".distance-signal");
   const signalButton=document.getElementById("signal-button");
@@ -335,6 +354,14 @@
 
   // A full replay starts with every small discovery fresh, just like opening the gift for the first time.
   function resetStoryInteractions(){
+    foundFragments.clear();
+    fragments.forEach(button=>{
+      button.classList.remove("is-found");
+      button.setAttribute("aria-pressed","false");
+      button.setAttribute("aria-label",button.dataset.fragment==="1"?"Найти первую искру":button.dataset.fragment==="2"?"Найти вторую искру":button.dataset.fragment==="3"?"Найти третью искру":"Найти четвёртую искру");
+    });
+    secretPostscript.hidden=true;
+
     envelopes.forEach(button=>{
       button.classList.remove("is-open");
       button.setAttribute("aria-expanded","false");
