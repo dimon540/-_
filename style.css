@@ -654,3 +654,21 @@ body[data-chapter="0"] .sound-toggle{background:#fff9}
   .memory-envelope:hover,.mood-options button:hover,.primary-button:hover,.opening-button:hover { transform: none; }
   .chapter-nav button,.sound-toggle,.constellation-node { min-width: 42px; min-height: 42px; }
 }
+
+
+/* Small finishing touches: accessible focus, replay control and tactile navigation. */
+.screen h1:focus,.screen h2:focus { outline: none; }
+.screen h1:focus-visible,.screen h2:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; border-radius: 4px; }
+.chat-replay {
+  display: block; margin: 12px auto 0; padding: 11px 17px; border: 1px solid currentColor;
+  border-radius: 999px; background: transparent; color: inherit; font: inherit;
+  font-size: 11px; letter-spacing: .08em; cursor: pointer; transition: transform .25s ease, background .25s ease;
+}
+.chat-replay:hover { transform: translateY(-2px); background: #ffffff18; }
+.chat-replay[hidden] { display: none; }
+@media (max-width: 600px) {
+  .chat-replay { min-height: 44px; width: min(100%, 260px); margin-top: 10px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-replay { transition: none; }
+}
