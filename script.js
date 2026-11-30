@@ -1,179 +1,20 @@
 (() => {
-  "use strict";
-  const screens = [...document.querySelectorAll(".screen")];
-  const progress = document.getElementById("progress-bar");
-  const label = document.getElementById("chapter-label");
-  const prev = document.getElementById("prev-button");
-  const next = document.getElementById("next-button");
-  const soundButton = document.getElementById("sound-toggle");
-  const musicStart = document.getElementById("music-start");
-  const labels = ["НАЧАЛО","СЛУЧАЙНОСТЬ","ПАУЗА","12 ЯНВАРЯ","62 950","PSYCHODREAMS","РАССТОЯНИЕ","ПРОДОЛЖЕНИЕ"];
-  let current = 0;
-  let audio = null;
-  let musicOn = false;
-  let musicTimer = null;
-  let step = 0;
-  let master = null;
-  const melody = [523.25,659.25,783.99,659.25,587.33,659.25,523.25,392,440,523.25,659.25,587.33,523.25,440,392,440];
-
-  function showScreen(index) {
-    current = Math.max(0, Math.min(screens.length - 1, index));
-    screens.forEach((screen, i) => {
-      screen.classList.toggle("active", i === current);
-      screen.setAttribute("aria-hidden", i === current ? "false" : "true");
-    });
-    progress.style.width = ((current / (screens.length - 1)) * 100) + "%";
-    label.textContent = labels[current];
-    prev.disabled = current === 0;
-    next.disabled = current === screens.length - 1;
-    if (current === 4) animateCounter();
-    document.body.dataset.chapter = String(current);
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
-
-  document.querySelectorAll("[data-next]").forEach(button => button.addEventListener("click", () => showScreen(current + 1)));
-  prev.addEventListener("click", () => showScreen(current - 1));
-  next.addEventListener("click", () => showScreen(current + 1));
-  document.getElementById("restart-button").addEventListener("click", () => showScreen(0));
-  document.querySelector(".wordmark").addEventListener("click", event => { event.preventDefault(); showScreen(0); });
-
-  let counterPlayed = false;
-  function animateCounter() {
-    if (counterPlayed) return;
-    counterPlayed = true;
-    const el = document.querySelector(".counter");
-    const start = performance.now();
-    const duration = 1800;
-    function tick(now) {
-      const t = Math.min(1,(now-start)/duration);
-      el.textContent = Math.floor(62950*(1-Math.pow(1-t,4))).toLocaleString("ru-RU").replace(/\u00a0/g," ");
-      if(t<1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  document.getElementById("secret-button").addEventListener("click", () => {
-    document.getElementById("secret-message").classList.add("visible");
-    document.getElementById("secret-button").textContent = "Секрет найден ✦";
-  });
-
-  const stars = document.getElementById("stars");
-  for(let i=0;i<65;i++){
-    const star=document.createElement("i");
-    star.className="star-particle";
-    star.style.left=(Math.random()*100)+"%";
-    star.style.top=(Math.random()*100)+"%";
-    star.style.animationDelay=(Math.random()*5)+"s";
-    star.style.animationDuration=(3+Math.random()*5)+"s";
-    stars.appendChild(star);
-  }
-
-  function makeReverb(ctx) {
-    const length = ctx.sampleRate * 2.4;
-    const impulse = ctx.createBuffer(2,length,ctx.sampleRate);
-    for(let channel=0;channel<2;channel++){
-      const data=impulse.getChannelData(channel);
-      for(let i=0;i<length;i++) data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2.8);
-    }
-    const convolver=ctx.createConvolver();
-    convolver.buffer=impulse;
-    return convolver;
-  }
-
-  function tone(freq, start, duration, volume, type="sine", pan=0, filterFreq=2400) {
-    if(!audio || !master) return;
-    const osc=audio.createOscillator();
-    const gain=audio.createGain();
-    const filter=audio.createBiquadFilter();
-    const panner=audio.createStereoPanner ? audio.createStereoPanner() : null;
-    osc.type=type;
-    osc.frequency.setValueAtTime(freq,start);
-    filter.type="lowpass";
-    filter.frequency.setValueAtTime(filterFreq,start);
-    gain.gain.setValueAtTime(0.0001,start);
-    gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),start+.12);
-    gain.gain.setValueAtTime(Math.max(.0002,volume),start+duration*.55);
-    gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-    osc.connect(filter);filter.connect(gain);
-    if(panner){panner.pan.value=pan;gain.connect(panner);panner.connect(master);}
-    else gain.connect(master);
-    osc.start(start);osc.stop(start+duration+.04);
-  }
-
-  function scheduleMusic() {
-    if(!audio || !musicOn) return;
-    const now=audio.currentTime;
-    const beat=step%16;
-    const notes=[melody[beat],melody[(beat+4)%16],melody[(beat+8)%16]];
-    tone(notes[0],now,.9,.045,"sine",-.35,1800);
-    if(beat%2===0) tone(notes[1]*.5,now,.85,.032,"triangle",.3,1300);
-    if(beat%4===0){
-      const chords=[[130.81,164.81,196],[110,146.83,174.61],[98,130.81,164.81],[116.54,146.83,174.61]];
-      const chord=chords[Math.floor(beat/4)%4];
-      chord.forEach((n,i)=>tone(n,now,3.7,.014,"sine",(i-1)*.45,700));
-    }
-    if(beat===0 || beat===8) tone(65.41,now,1.8,.025,"triangle",0,240);
-    step++;
-  }
-
-  async function startMusic() {
-    if(musicOn) return;
-    try{
-      const AudioContext=window.AudioContext||window.webkitAudioContext;
-      if(!AudioContext) throw new Error("Web Audio unavailable");
-      audio=new AudioContext();
-      if(audio.state==="suspended") await audio.resume();
-      master=audio.createGain();
-      master.gain.value=0;
-      const compressor=audio.createDynamicsCompressor();
-      compressor.threshold.value=-26;
-      compressor.knee.value=18;
-      compressor.ratio.value=3;
-      compressor.attack.value=.02;
-      compressor.release.value=.35;
-      const reverb=makeReverb(audio);
-      const wet=audio.createGain();wet.gain.value=.22;
-      master.connect(compressor);
-      master.connect(reverb);reverb.connect(wet);wet.connect(compressor);
-      compressor.connect(audio.destination);
-      master.gain.setTargetAtTime(.72,audio.currentTime,.8);
-      musicOn=true;
-      step=0;
-      scheduleMusic();
-      musicTimer=window.setInterval(scheduleMusic,520);
-      syncMusicButtons();
-    }catch(error){
-      soundButton.title="Браузер не разрешил воспроизведение";
-      soundButton.setAttribute("aria-label","Музыка недоступна");
-    }
-  }
-
-  function stopMusic(){
-    if(!musicOn) return;
-    musicOn=false;
-    if(musicTimer) window.clearInterval(musicTimer);
-    musicTimer=null;
-    if(audio && master) master.gain.setTargetAtTime(.0001,audio.currentTime,.18);
-    window.setTimeout(()=>{if(!musicOn && audio){audio.close();audio=null;master=null;}},850);
-    syncMusicButtons();
-  }
-
-  function syncMusicButtons(){
-    soundButton.setAttribute("aria-pressed",String(musicOn));
-    soundButton.innerHTML=musicOn ? '♫ <span>выключить музыку</span>' : '♫ <span>включить музыку</span>';
-    soundButton.title=musicOn ? "Выключить оригинальную музыку" : "Включить оригинальную музыку";
-    if(musicStart){
-      musicStart.textContent=musicOn ? "Ⅱ Выключить музыку" : "♫ Включить музыку";
-      musicStart.classList.toggle("playing",musicOn);
-    }
-    document.body.classList.toggle("music-playing",musicOn);
-  }
-
-  function toggleMusic(){ if(musicOn) stopMusic(); else startMusic(); }
-  soundButton.addEventListener("click",toggleMusic);
-  musicStart.addEventListener("click",toggleMusic);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden && musicOn) stopMusic();});
-  window.addEventListener("pagehide",stopMusic);
-
-  showScreen(0);
+"use strict";
+const screens=[...document.querySelectorAll(".screen")],progress=document.getElementById("progress-bar"),label=document.getElementById("chapter-label"),prev=document.getElementById("prev-button"),next=document.getElementById("next-button"),soundButton=document.getElementById("sound-toggle"),musicStart=document.getElementById("music-start");
+const labels=["НАЧАЛО","СЛУЧАЙНОСТЬ","ПАУЗА","12 ЯНВАРЯ","62 950","PSYCHODREAMS","РАССТОЯНИЕ","ПРОДОЛЖЕНИЕ"];
+let current=0,audio=null,musicOn=false,musicTimer=null,master=null,step=0;
+const chords=[[130.81,164.81,196],[110,146.83,174.61],[98,130.81,164.81],[116.54,146.83,174.61]];
+function showScreen(index){const target=Math.max(0,Math.min(screens.length-1,index));if(target===current&&screens[current].classList.contains("active"))return;current=target;screens.forEach((s,i)=>{s.classList.toggle("active",i===current);s.setAttribute("aria-hidden",i===current?"false":"true");});progress.style.width=(current/(screens.length-1)*100)+"%";label.textContent=labels[current];prev.disabled=current===0;next.disabled=current===screens.length-1;if(current===4)animateCounter();document.body.dataset.chapter=String(current);window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>showScreen(current+1)));prev.addEventListener("click",()=>showScreen(current-1));next.addEventListener("click",()=>showScreen(current+1));document.getElementById("restart-button").addEventListener("click",()=>showScreen(0));document.querySelector(".wordmark").addEventListener("click",e=>{e.preventDefault();showScreen(0);});
+let counterPlayed=false;function animateCounter(){if(counterPlayed)return;counterPlayed=true;const el=document.querySelector(".counter"),start=performance.now(),duration=1700;function tick(now){const t=Math.min(1,(now-start)/duration);el.textContent=Math.floor(62950*(1-Math.pow(1-t,4))).toLocaleString("ru-RU").replace(/\u00a0/g," ");if(t<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);}
+document.getElementById("secret-button").addEventListener("click",()=>{document.getElementById("secret-message").classList.add("visible");document.getElementById("secret-button").textContent="Секрет найден ✦";});
+const stars=document.getElementById("stars");for(let i=0;i<65;i++){const s=document.createElement("i");s.className="star-particle";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDelay=Math.random()*5+"s";s.style.animationDuration=3+Math.random()*5+"s";stars.appendChild(s);}
+function makeReverb(ctx){const length=ctx.sampleRate*4,buffer=ctx.createBuffer(2,length,ctx.sampleRate);for(let ch=0;ch<2;ch++){const d=buffer.getChannelData(ch);for(let i=0;i<length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/length,3.6);}const c=ctx.createConvolver();c.buffer=buffer;return c;}
+function pad(freq,start,duration,volume,pan){if(!audio||!master)return;const o=audio.createOscillator(),sub=audio.createOscillator(),f=audio.createBiquadFilter(),g=audio.createGain(),p=audio.createStereoPanner();o.type="triangle";o.frequency.setValueAtTime(freq,start);sub.type="sine";sub.frequency.setValueAtTime(freq/2,start);f.type="lowpass";f.frequency.setValueAtTime(620,start);f.Q.value=.35;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume,start+2.4);g.gain.setValueAtTime(volume,start+duration-2.8);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(f);sub.connect(f);f.connect(g);p.pan.value=pan;g.connect(p);p.connect(master);o.start(start);sub.start(start);o.stop(start+duration+.1);sub.stop(start+duration+.1);}
+function shimmer(freq,start){if(!audio||!master)return;const o=audio.createOscillator(),g=audio.createGain(),f=audio.createBiquadFilter();o.type="sine";o.frequency.value=freq;f.type="lowpass";f.frequency.value=1400;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.006,start+1.2);g.gain.exponentialRampToValueAtTime(.0001,start+6.5);o.connect(f);f.connect(g);g.connect(master);o.start(start);o.stop(start+6.6);}
+function scheduleMusic(){if(!audio||!musicOn)return;const now=audio.currentTime,chord=chords[step%chords.length];chord.forEach((f,i)=>pad(f,now,11.8,.012,i===0?-.55:i===2?.55:0));if(step%2===0)shimmer([392,440,523.25,493.88][(step/2)%4],now+1.4);step++;}
+async function startMusic(){if(musicOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Web Audio unavailable");audio=new AC();if(audio.state==="suspended")await audio.resume();master=audio.createGain();master.gain.value=.0001;const comp=audio.createDynamicsCompressor();comp.threshold.value=-30;comp.knee.value=24;comp.ratio.value=2.2;comp.attack.value=.08;comp.release.value=.8;const rev=makeReverb(audio),wet=audio.createGain();wet.gain.value=.3;master.connect(comp);master.connect(rev);rev.connect(wet);wet.connect(comp);comp.connect(audio.destination);master.gain.setTargetAtTime(.48,audio.currentTime,2.2);musicOn=true;step=0;scheduleMusic();musicTimer=window.setInterval(scheduleMusic,8000);syncMusicButtons();}catch(e){soundButton.title="Не удалось включить музыку в этом браузере";soundButton.setAttribute("aria-label","Музыка недоступна");}}
+function stopMusic(){if(!musicOn)return;musicOn=false;if(musicTimer)window.clearInterval(musicTimer);musicTimer=null;if(audio&&master)master.gain.setTargetAtTime(.0001,audio.currentTime,.7);const old=audio;audio=null;master=null;window.setTimeout(()=>{if(!musicOn&&old)old.close().catch(()=>{});},2600);syncMusicButtons();}
+function syncMusicButtons(){soundButton.setAttribute("aria-pressed",String(musicOn));soundButton.innerHTML=musicOn?'♫ <span>выключить музыку</span>':'♫ <span>включить музыку</span>';soundButton.title=musicOn?"Выключить музыку":"Включить фоновую музыку";if(musicStart){musicStart.textContent=musicOn?"Ⅱ Выключить музыку":"♫ Включить музыку";musicStart.classList.toggle("playing",musicOn);}document.body.classList.toggle("music-playing",musicOn);}
+function toggleMusic(){if(musicOn)stopMusic();else startMusic();}soundButton.addEventListener("click",toggleMusic);musicStart.addEventListener("click",toggleMusic);document.addEventListener("visibilitychange",()=>{if(document.hidden&&musicOn)stopMusic();});window.addEventListener("pagehide",stopMusic);showScreen(0);
 })();
