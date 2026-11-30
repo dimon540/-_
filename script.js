@@ -393,6 +393,22 @@
     signalMessage.textContent="Доставлено. Неважно, сколько между вами километров — некоторые люди всё равно остаются рядом.";
   });
 
+  // Song notes: reveal the personal association without linking to an external music service.
+  const trackToggles=[...document.querySelectorAll(".track-memory-toggle")];
+  trackToggles.forEach(button=>{
+    const note=document.getElementById(button.getAttribute("aria-controls"));
+    button.addEventListener("click",()=>{
+      const opening=note.hidden;
+      note.hidden=!opening;
+      button.setAttribute("aria-expanded",String(opening));
+      button.innerHTML=opening?'Скрыть заметку <span>−</span>':'Почему она здесь <span>＋</span>';
+      if(opening&&!reducedMotion.matches)note.animate(
+        [{opacity:0,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],
+        {duration:360,easing:"cubic-bezier(.2,.8,.2,1)"}
+      );
+    });
+  });
+
   // Mood cards produce a small tailored postcard, without collecting or storing a choice.
   const moodCopy={
     dreamy:"Сегодня можно никуда не торопиться. Пусть день будет похож на любимую дораму: немного красивых кадров, немного музыки и побольше спокойствия. ☾",
@@ -420,6 +436,12 @@
       button.setAttribute("aria-label",button.dataset.fragment==="1"?"Найти первую искру":button.dataset.fragment==="2"?"Найти вторую искру":button.dataset.fragment==="3"?"Найти третью искру":"Найти четвёртую искру");
     });
     secretPostscript.hidden=true;
+    trackToggles.forEach(button=>{
+      const note=document.getElementById(button.getAttribute("aria-controls"));
+      note.hidden=true;
+      button.setAttribute("aria-expanded","false");
+      button.innerHTML='Почему она здесь <span>＋</span>';
+    });
     momentButtons.forEach(button=>{
       const note=document.getElementById(button.getAttribute("aria-controls"));
       note.hidden=true;
